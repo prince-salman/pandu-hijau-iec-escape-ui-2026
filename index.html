@@ -3,208 +3,416 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PANDU-HIJAU | Prototipe Simulasi Awal Asisten Kompetensi Ekspor Hijau</title>
+  <title>PANDU-HIJAU | Purwarupa Riset Kompetensi Ekspor Hijau EUDR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div>
-        <div class="eyebrow">PROTOTIPE SIMULASI AWAL (PROOF OF CONCEPT) | IEC ESCAPE UI 2026</div>
-        <h1>PANDU-HIJAU</h1>
-        <p class="subtitle">
-          Asisten Pembelajaran Adaptif Berbasis <em>Retrieval-Augmented Generation</em> (RAG) Hibrida
-          untuk Kompetensi Kepatuhan Ekspor Hijau UMKM Kopi Indonesia
-        </p>
+  <!-- Top Institutional Utility Strip -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="mono-tag">TIM BETELGUESE</span>
+        <span class="sep">/</span>
+        <span>President University (IT &amp; IRE)</span>
+        <span class="sep">/</span>
+        <span>IEC ESCAPE UI 2026</span>
       </div>
-      <div class="meta-box">
-        <div><strong>Korpus Regulasi:</strong> Regulasi (UE) 2023/1115 &amp; 2025/2650</div>
-        <div><strong>Cakupan Uji:</strong> 18 Klausul Inti Kopi (HS 0901)</div>
-        <div><strong>Ambang Abstention:</strong> <code>tau = 0.193</code> (5-fold CV)</div>
+      <div class="utility-right">
+        <span class="poc-indicator">Prototipe Simulasi Awal (Proof of Concept)</span>
+        <a href="https://github.com/prince-salman/pandu-hijau-iec-escape-ui-2026" target="_blank" rel="noopener noreferrer" class="utility-link">Kode Sumber GitHub &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Masthead -->
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-grid">
+        <div class="masthead-title-block">
+          <div class="kicker">SUBTEMA C &middot; KECERDASAN BUATAN UNTUK KOMPETENSI SDM &amp; MASYARAKAT</div>
+          <h1>PANDU-HIJAU</h1>
+          <p class="lead">
+            Asisten pembelajaran adaptif berbasis <em>Hybrid Retrieval-Augmented Generation</em> dan
+            gerbang penolakan selektif untuk meningkatkan kompetensi kepatuhan Regulasi Anti-Deforestasi
+            Uni Eropa (EUDR) bagi UMKM dan koperasi kopi Indonesia.
+          </p>
+        </div>
+        <aside class="masthead-spec" aria-label="Spesifikasi Korpus">
+          <dl class="spec-list">
+            <div>
+              <dt>Basis Hukum</dt>
+              <dd>Regulasi (UE) 2023/1115 &amp; 2025/2650</dd>
+            </div>
+            <div>
+              <dt>Komoditas Fokus</dt>
+              <dd>Kopi Rakyat &amp; Olahan (Kode HS 0901)</dd>
+            </div>
+            <div>
+              <dt>Tenggat EUDR</dt>
+              <dd>30 Des 2026 (Besar) &middot; 30 Jun 2027 (UMK)</dd>
+            </div>
+            <div>
+              <dt>Ambang Kalibrasi</dt>
+              <dd class="mono">tau = 0,193 (5-fold CV)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- 4-Column Hairline Telemetry Strip -->
+      <div class="kpi-strip" aria-label="Ringkasan Eksperimen Komputasi">
+        <div class="kpi-cell">
+          <div class="kpi-num">18</div>
+          <div class="kpi-label">Klausul Inti EUR-Lex Terindeks Dwibahasa</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">100,0%</div>
+          <div class="kpi-label">Recall@1 Pertanyaan Standar (n = 36)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">8,3%</div>
+          <div class="kpi-label">Halusinasi-Proksi OOS (Turun dari 100%)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">10,4 ms</div>
+          <div class="kpi-label">Median Latensi Retrieval + Gate</div>
+        </div>
       </div>
     </div>
   </header>
 
-  <nav class="tab-bar" aria-label="Navigasi Modul Prototipe">
-    <div class="container tab-inner">
-      <button class="tab-btn active" data-tab="rag">1. Tanya-Jawab Tertambat Pasal (Hybrid-RAG)</button>
-      <button class="tab-btn" data-tab="diagnostic">2. Diagnostik Kompetensi &amp; Modul Mikro</button>
-      <button class="tab-btn" data-tab="benchmark">3. Transparansi Uji &amp; Simulator Ekonomi</button>
+  <!-- Sticky Navigation Tabs -->
+  <nav class="nav-strip" aria-label="Modul Interaktif">
+    <div class="container nav-inner">
+      <button class="nav-tab active" data-tab="rag" aria-selected="true">
+        <span class="tab-idx">01</span> Tanya-Jawab Tertambat Pasal
+      </button>
+      <button class="nav-tab" data-tab="diagnostic" aria-selected="false">
+        <span class="tab-idx">02</span> Diagnostik &amp; Modul Mikro
+      </button>
+      <button class="nav-tab" data-tab="benchmark" aria-selected="false">
+        <span class="tab-idx">03</span> Eksperimen &amp; Simulator Ekonomi
+      </button>
+      <button class="nav-tab" data-tab="corpus" aria-selected="false">
+        <span class="tab-idx">04</span> Penjelajah 18 Klausul EUDR
+      </button>
     </div>
   </nav>
 
-  <main class="container main-content">
-    <!-- Notice Banner (Honest Proof of Concept Disclaimer) -->
-    <div class="notice-strip">
-      <strong>Catatan Ilmiah:</strong> Antarmuka ini merupakan <em>Prototipe Simulasi Awal (Proof of Concept)</em>
-      yang menjalankan mesin pencarian hibrida (BM25 + vektor TF-IDF + glosarium lokal-EUDR + gerbang penolakan selektif)
-      langsung di peramban. Sistem ini berfungsi sebagai alat bantu pembelajaran literasi regulasi, bukan nasihat hukum resmi.
-    </div>
-
-    <!-- TAB 1: HYBRID-RAG -->
-    <section id="tab-rag" class="tab-panel active">
-      <div class="panel-grid">
-        <div class="card">
-          <h2>Simulasi Pertanyaan UMKM / Koperasi Kopi</h2>
-          <p class="muted">
-            Masukkan pertanyaan kepatuhan ekspor kopi ke Uni Eropa dalam bahasa sehari-hari, atau pilih skenario uji di bawah ini.
+  <main class="container workspace">
+    <!-- TAB 1: HYBRID-RAG WORKBENCH -->
+    <section id="tab-rag" class="panel active" aria-labelledby="rag-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="rag-heading">Meja Uji Hybrid-RAG &amp; Gerbang Penolakan Selektif</h2>
+          <p class="section-desc">
+            Menjalankan pemeringkatan BM25 leksikal, TF-IDF kata/karakter, glosarium istilah lokal kopi rakyat,
+            <em>Reciprocal Rank Fusion</em> (RRF), serta ambang penolakan bukti (<code class="mono">tau = 0,193</code>) langsung di peramban Anda.
           </p>
-          <label for="query-input" class="field-label">Pertanyaan Kepatuhan Regulasi</label>
-          <textarea id="query-input" rows="3" placeholder="Contoh: Kebun kopi saya 2 hektare di Lampung, apakah wajib membuat peta poligon atau cukup satu titik GPS?"></textarea>
+        </div>
+      </div>
 
-          <div class="action-row">
-            <button id="btn-search" class="btn-primary">Analisis &amp; Cari Pasal Rujukan</button>
-            <button id="btn-clear" class="btn-secondary">Bersihkan</button>
+      <div class="workbench-grid">
+        <!-- Left Input Column -->
+        <div class="pane pane-input">
+          <div class="pane-header">
+            <span class="pane-title">Kueri Pelaku UMKM / Koperasi</span>
+            <span class="shortcut-hint">Jalankan: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
           </div>
 
-          <div class="preset-block">
-            <div class="field-label">Skenario Uji Cepat (Termasuk Uji Penolakan &amp; Batas Model):</div>
-            <div class="preset-list">
-              <button class="preset-btn" data-q="Kebun kopi saya cuma 1,5 hektare di Lampung, apakah wajib bikin peta poligon keliling atau cukup satu titik GPS saja?">Geolokasi kebun &le; 4 ha</button>
-              <button class="preset-btn" data-q="Kalau pengepul desa mencampur biji kopi dari kebun ber-GPS dan kebun tanpa data asal, risikonya apa?">Risiko pencampuran pengepul</button>
-              <button class="preset-btn" data-q="Setelah penundaan terbaru, kapan persisnya jadwal berlaku EUDR untuk perusahaan besar dan kapan untuk UMKM?">Jadwal berlaku 2026-2027</button>
-              <button class="preset-btn" data-q="Koperasi kami sudah punya sertifikat Fairtrade dan Organik, apakah otomatis bebas dari kewajiban kirim koordinat EUDR?">Peran sertifikasi sukarela</button>
-              <button class="preset-btn preset-oos" data-q="Berapa harga beli biji kopi Robusta per kilogram di Bandar Lampung hari ini?">[Uji OOS] Harga kopi hari ini</button>
-              <button class="preset-btn preset-stress" data-q="Mun kebon abdi dua bau di Garut campur jeung tatangga tuluy dijual ka bandar, kumaha nasib ekspor ka Eropa?">[Uji Stres] Dialek Sunda</button>
+          <div class="pane-body">
+            <label for="query-input" class="sr-only">Pertanyaan kepatuhan regulasi EUDR</label>
+            <textarea id="query-input" rows="4" placeholder="Ketik pertanyaan kepatuhan ekspor kopi ke Uni Eropa dalam bahasa sehari-hari..."></textarea>
+
+            <div class="btn-row">
+              <button id="btn-search" type="button" class="btn btn-primary">Analisis &amp; Cari Pasal Rujukan</button>
+              <button id="btn-clear" type="button" class="btn btn-ghost">Atur Ulang</button>
+            </div>
+
+            <div class="preset-section">
+              <div class="group-label">A. Skenario Standar UMKM Kopi (Dalam Cakupan)</div>
+              <div class="preset-grid">
+                <button type="button" class="preset-item" data-q="Kebun kopi saya cuma 1,5 hektare di Lampung, apakah wajib bikin peta poligon keliling atau cukup satu titik GPS saja?">
+                  <span class="preset-tag">Pasal 9</span>
+                  <span class="preset-text">Kebun 1,5 ha: titik GPS atau poligon?</span>
+                </button>
+                <button type="button" class="preset-item" data-q="Kalau pengepul desa mencampur biji kopi dari kebun ber-GPS dan kebun tanpa data asal, risikonya apa?">
+                  <span class="preset-tag">Pasal 10</span>
+                  <span class="preset-text">Risiko pencampuran di pengepul desa</span>
+                </button>
+                <button type="button" class="preset-item" data-q="Setelah penundaan terbaru, kapan persisnya jadwal berlaku EUDR untuk perusahaan besar dan kapan untuk UMKM?">
+                  <span class="preset-tag">2025/2650</span>
+                  <span class="preset-text">Tenggat berlaku 2026 vs 2027</span>
+                </button>
+                <button type="button" class="preset-item" data-q="Koperasi kami sudah punya sertifikat Fairtrade dan Organik, apakah otomatis bebas dari kewajiban kirim koordinat EUDR?">
+                  <span class="preset-tag">Pasal 10(2)</span>
+                  <span class="preset-text">Apakah Fairtrade menggantikan EUDR?</span>
+                </button>
+              </div>
+
+              <div class="group-label mt-16">B. Skenario Uji Keselamatan &amp; Batas Model (Transparansi Ilmiah)</div>
+              <div class="preset-grid">
+                <button type="button" class="preset-item preset-safety" data-q="Berapa harga beli biji kopi Robusta per kilogram di Bandar Lampung hari ini?">
+                  <span class="preset-tag tag-oos">Uji OOS</span>
+                  <span class="preset-text">Harga kopi Lampung hari ini (Harus Abstain)</span>
+                </button>
+                <button type="button" class="preset-item preset-safety" data-q="Mun kebon abdi dua bau di Garut campur jeung tatangga tuluy dijual ka bandar, kumaha nasib ekspor ka Eropa?">
+                  <span class="preset-tag tag-stress">Uji Stres</span>
+                  <span class="preset-text">Dialek Sunda (Batas glosarium &rarr; Abstain aman)</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="card">
-          <h2>Keluaran Tertambat Pasal &amp; Log Verifikasi</h2>
-          <div id="rag-output" class="output-empty">
-            Belum ada kueri yang dijalankan. Pilih salah satu skenario uji atau ketik pertanyaan di panel kiri.
+        <!-- Right Output Column -->
+        <div class="pane pane-output">
+          <div class="pane-header">
+            <span class="pane-title">Hasil Verifikasi &amp; Penambatan Pasal</span>
+            <span id="rag-latency-pill" class="mono-meta">Siap menerima kueri</span>
+          </div>
+          <div id="rag-output" class="pane-body">
+            <div class="empty-state">
+              <div class="empty-title">Belum ada kueri yang dianalisis</div>
+              <p>
+                Pilih salah satu skenario uji di panel kiri atau ketik pertanyaan Anda sendiri untuk melihat
+                cara kerja pengukur bukti regulasi (<code class="mono">tau = 0,193</code>), kutipan pasal resmi EUR-Lex,
+                serta tabel skor Top-3 kandidat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="disclaimer-line">
+        <strong>Batas Penggunaan:</strong> Purwarupa ini berfungsi sebagai alat bantu peningkatan literasi regulasi berbasis korpus terverifikasi,
+        bukan nasihat hukum resmi. Kasus multi-pasal kompleks atau di luar korpus diarahkan ke penyuluh PPEJP Kementerian Perdagangan dan PLUT-KUMKM.
+      </p>
+    </section>
+
+    <!-- TAB 2: ADAPTIVE COMPETENCY DIAGNOSTIC -->
+    <section id="tab-diagnostic" class="panel" aria-labelledby="diag-heading">
+      <div class="section-head head-with-actions">
+        <div>
+          <h2 id="diag-heading">Asesmen Diagnostik 6 Dimensi &amp; Modul Belajar Mikro</h2>
+          <p class="section-desc">
+            Evaluasi cepat kesiapan koperasi atau UMKM kopi untuk menghasilkan profil celah kompetensi dan
+            urutan modul belajar mikro berdurasi 5 menit secara adaptif.
+          </p>
+        </div>
+        <div class="quick-fill-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="preset-coop-new">Contoh: Koperasi Baru</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="preset-coop-mid">Contoh: Koperasi Transisi</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="preset-coop-ready">Contoh: Siap Ekspor</button>
+        </div>
+      </div>
+
+      <div class="workbench-grid diag-layout">
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">Instrumen 6 Indikator Kepatuhan EUDR</span>
+            <span class="mono-meta">Pembaruan otomatis</span>
+          </div>
+          <div id="diag-form" class="pane-body diag-list"></div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">Peta Kompetensi &amp; Kurikulum Adaptif</span>
+            <span id="diag-status-meta" class="mono-meta">Indeks 0 / 100</span>
+          </div>
+          <div id="diag-output" class="pane-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BENCHMARK & ECONOMICS -->
+    <section id="tab-benchmark" class="panel" aria-labelledby="bench-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="bench-heading">Transparansi Eksperimen Komputasi &amp; Kelayakan Pilot</h2>
+          <p class="section-desc">
+            Seluruh angka pengujian bersumber dari eksekusi aktual skrip Python pada 18 klausul EUDR dan 56 pertanyaan uji,
+            dipisahkan tegas dari proyeksi perencanaan ekonomi pilot 10 koperasi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Benchmark Card with Inline Vector SVG Chart + Table -->
+      <div class="pane mb-24">
+        <div class="pane-header">
+          <span class="pane-title">1. Evaluasi Komparatif 4 Sistem Retrieval (Hasil Eksperimen Python Aktual)</span>
+          <span class="mono-meta">n = 56 Kueri Uji &middot; 5-Fold CV &middot; 1.000 Bootstrap</span>
+        </div>
+        <div class="pane-body">
+          <div id="svg-benchmark-chart" class="chart-wrap"></div>
+
+          <div class="table-wrap mt-16">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Konfigurasi Sistem</th>
+                  <th class="num">Recall@1 Standar (CI 95%)</th>
+                  <th class="num">Recall@3</th>
+                  <th class="num">MRR</th>
+                  <th class="num">Halusinasi OOS (n=12)</th>
+                  <th class="num">Uji Stres (n=8)</th>
+                  <th class="num">Latensi (Med.)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Baseline 1: BM25 Teks Asli EUDR (EN)</td>
+                  <td class="num">75,0% (61,1-88,9%)</td>
+                  <td class="num">88,9%</td>
+                  <td class="num">0,831</td>
+                  <td class="num">75,0%</td>
+                  <td class="num">62,5%</td>
+                  <td class="num">0,18 ms</td>
+                </tr>
+                <tr>
+                  <td>Baseline 2: TF-IDF Terjemahan (ID, Tanpa Gate)</td>
+                  <td class="num">100,0% (100-100%)</td>
+                  <td class="num">100,0%</td>
+                  <td class="num">1,000</td>
+                  <td class="num">100,0%</td>
+                  <td class="num">62,5%</td>
+                  <td class="num">2,91 ms</td>
+                </tr>
+                <tr>
+                  <td>Ablasi: PANDU-HIJAU Tanpa Abstention Gate</td>
+                  <td class="num">100,0% (100-100%)</td>
+                  <td class="num">100,0%</td>
+                  <td class="num">1,000</td>
+                  <td class="num">100,0%</td>
+                  <td class="num">75,0%</td>
+                  <td class="num">11,13 ms</td>
+                </tr>
+                <tr class="row-featured">
+                  <td><strong>Usulan: PANDU-HIJAU Penuh (Hybrid + Gate, tau=0,193)</strong></td>
+                  <td class="num"><strong>100,0% (100-100%)</strong></td>
+                  <td class="num"><strong>100,0%</strong></td>
+                  <td class="num"><strong>1,000</strong></td>
+                  <td class="num"><strong>8,3%</strong></td>
+                  <td class="num"><strong>62,5%</strong></td>
+                  <td class="num"><strong>10,42 ms</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="two-note-grid mt-16">
+            <div class="note-box">
+              <div class="note-title">Pemisahan Batas Waktu Respons</div>
+              <p>
+                Median <strong>10,42 ms</strong> hanya mengukur tahap pencarian dan gerbang bukti sejak kueri diterima mesin.
+                Generasi bahasa oleh LLM model terbuka 7B-8B membutuhkan estimasi 1-4 detik, sedangkan pemetaan GPS
+                dan verifikasi alas hak di lapangan membutuhkan hari hingga minggu.
+              </p>
+            </div>
+            <div class="note-box">
+              <div class="note-title">Kejujuran Batas Sistem (Uji Stres 62,5%)</div>
+              <p>
+                Dari 3 kasus gagal uji stres (n = 8), dua kasus (dialek Sunda dan kopi instan campuran) ditahan aman via
+                <em>ABSTAIN</em> agar tidak menyesatkan, sedangkan satu kasus tumpang tindih Pasal 2 vs Pasal 3
+                menandai batas <em>single-hop retrieval</em> untuk dikembangkan pada Fase 2.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Economics Interactive Simulator -->
+      <div class="pane">
+        <div class="pane-header">
+          <span class="pane-title">2. Simulator Sensitivitas Ekonomi Pilot (Proyeksi DCF 3 Tahun, r = 8%)</span>
+          <span class="mono-meta">Basis: CAPEX Rp68,5 jt &middot; OPEX Rp70,0 jt/thn</span>
+        </div>
+        <div class="pane-body">
+          <div class="sim-layout">
+            <div class="sim-controls">
+              <div class="slider-field">
+                <div class="slider-top">
+                  <label for="sl-coops">Jumlah Koperasi Pilot (50 peserta/koperasi)</label>
+                  <output id="val-coops" class="mono-val">10 koperasi</output>
+                </div>
+                <input type="range" id="sl-coops" min="5" max="30" step="1" value="10" />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-top">
+                  <label for="sl-conv">Asumsi Biaya Pendampingan Konvensional/Koperasi/Thn</label>
+                  <output id="val-conv" class="mono-val">Rp22.000.000</output>
+                </div>
+                <input type="range" id="sl-conv" min="10000000" max="35000000" step="1000000" value="22000000" />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-top">
+                  <label for="sl-adopt">Tingkat Adopsi Aktif Koperasi</label>
+                  <output id="val-adopt" class="mono-val">75%</output>
+                </div>
+                <input type="range" id="sl-adopt" min="40" max="95" step="5" value="75" />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-top">
+                  <label for="sl-opex">Faktor Eskalasi OPEX Tahunan</label>
+                  <output id="val-opex" class="mono-val">1,00x</output>
+                </div>
+                <input type="range" id="sl-opex" min="0.85" max="1.35" step="0.05" value="1.00" />
+              </div>
+
+              <div class="btn-row mt-12">
+                <button type="button" class="btn btn-ghost btn-sm" id="sc-pesimis">Pesimis (BCR 0,55)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="sc-moderat">Moderat (BCR 1,52)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="sc-optimis">Optimis (BCR 2,76)</button>
+              </div>
+            </div>
+
+            <div class="sim-output">
+              <div id="econ-output"></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: COMPETENCY DIAGNOSTIC & ADAPTIVE MICROLEARNING -->
-    <section id="tab-diagnostic" class="tab-panel">
-      <div class="panel-grid">
-        <div class="card">
-          <h2>Asesmen Cepat 6 Dimensi Kompetensi EUDR</h2>
-          <p class="muted">
-            Jawab kondisi kesiapan koperasi atau unit UMKM kopi Anda saat ini untuk memetakan celah kompetensi dan menyusun rute pembelajaran mikro adaptif (5 menit per modul).
+    <!-- TAB 4: CORPUS EXPLORER -->
+    <section id="tab-corpus" class="panel" aria-labelledby="corpus-heading">
+      <div class="section-head head-with-actions">
+        <div>
+          <h2 id="corpus-heading">Penjelajah 18 Klausul Resmi EUDR Terindeks</h2>
+          <p class="section-desc">
+            Transparansi penuh basis pengetahuan yang digunakan mesin Hybrid-RAG, bersumber dari
+            EUR-Lex Regulation (EU) 2023/1115 dan Amandemen (EU) 2025/2650.
           </p>
-          <form id="diag-form" class="diag-form"></form>
-          <div class="action-row">
-            <button id="btn-eval-diag" type="button" class="btn-primary">Hitung Indeks &amp; Susun Modul Adaptif</button>
-          </div>
         </div>
-
-        <div class="card">
-          <h2>Profil Kompetensi &amp; Rekomendasi Belajar Mikro</h2>
-          <div id="diag-output" class="output-empty">
-            Lengkapi keenam indikator di panel kiri lalu tekan tombol evaluasi untuk melihat pemetaan kompetensi.
-          </div>
+        <div class="corpus-filter-wrap">
+          <label for="corpus-filter" class="sr-only">Saring klausul</label>
+          <input type="search" id="corpus-filter" class="search-input" placeholder="Saring pasal atau kata kunci (mis. poligon, 2027, 0901)..." />
         </div>
       </div>
-    </section>
 
-    <!-- TAB 3: BENCHMARK & ECONOMICS SIMULATOR -->
-    <section id="tab-benchmark" class="tab-panel">
-      <div class="card mb-16">
-        <h2>1. Hasil Eksperimen Komputasi Aktual (Python Benchmark)</h2>
-        <p class="muted">
-          Evaluasi komparatif terhadap 18 klausul inti Regulasi (UE) 2023/1115 &amp; 2025/2650 menggunakan 36 pertanyaan standar UMKM,
-          12 pertanyaan luar cakupan (OOS), dan 8 pertanyaan uji stres dialek/multi-pasal. Seluruh angka berasal dari eksekusi aktual skrip Python tim.
-        </p>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Sistem / Konfigurasi</th>
-                <th class="num">Recall@1 Standar (n=36)</th>
-                <th class="num">Recall@3 Standar</th>
-                <th class="num">MRR</th>
-                <th class="num">Halusinasi-Proksi OOS (n=12)</th>
-                <th class="num">Recall@1 Uji Stres (n=8)</th>
-                <th class="num">Latensi Retrieval (Median)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Baseline 1: BM25 Teks Asli EUDR (EN)</td>
-                <td class="num">75,0%</td>
-                <td class="num">88,9%</td>
-                <td class="num">0,831</td>
-                <td class="num">75,0%</td>
-                <td class="num">62,5%</td>
-                <td class="num">0,18 ms</td>
-              </tr>
-              <tr>
-                <td>Baseline 2: TF-IDF Terjemahan (ID, Tanpa Gate)</td>
-                <td class="num">100,0%</td>
-                <td class="num">100,0%</td>
-                <td class="num">1,000</td>
-                <td class="num">100,0%</td>
-                <td class="num">62,5%</td>
-                <td class="num">2,91 ms</td>
-              </tr>
-              <tr>
-                <td>Ablasi: PANDU-HIJAU Tanpa Abstention Gate</td>
-                <td class="num">100,0%</td>
-                <td class="num">100,0%</td>
-                <td class="num">1,000</td>
-                <td class="num">100,0%</td>
-                <td class="num">75,0%</td>
-                <td class="num">11,13 ms</td>
-              </tr>
-              <tr class="row-highlight">
-                <td><strong>Usulan: PANDU-HIJAU Penuh (Hybrid + Gate, tau=0,193)</strong></td>
-                <td class="num"><strong>100,0%</strong></td>
-                <td class="num"><strong>100,0%</strong></td>
-                <td class="num"><strong>1,000</strong></td>
-                <td class="num"><strong>8,3%</strong></td>
-                <td class="num"><strong>62,5%</strong></td>
-                <td class="num"><strong>10,42 ms</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="footnote">
-          <strong>Pemisahan Latensi &amp; Keterbatasan:</strong> Latensi 10,42 ms hanya mengukur tahap <em>retrieval</em> dan gerbang bukti.
-          Waktu generasi LLM model terbuka (7B-8B) diperkirakan 1-4 detik, sedangkan verifikasi fisik GPS dan legalitas kebun membutuhkan hari hingga minggu.
-          Pada uji stres (n=8), Recall@1 turun ke 62,5% akibat istilah dialek daerah yang belum masuk glosarium (ditolak aman) dan penalaran tumpang tindih dua pasal.
-        </p>
-      </div>
-
-      <div class="card">
-        <h2>2. Simulator Transparansi Ekonomi Pilot (Proyeksi 3 Tahun, r = 8%)</h2>
-        <p class="muted">
-          Sesuaikan asumsi operasional di bawah untuk memeriksa sensitivitas kelayakan ekonomi pilot (Basis dasar: CAPEX Rp68,5 juta, OPEX Rp70,0 juta/tahun, 10 koperasi / 500 peserta).
-        </p>
-        <div class="sim-grid">
-          <div class="sim-controls">
-            <div class="slider-group">
-              <label for="sl-coops">Jumlah Koperasi Pilot: <strong id="val-coops">10</strong> koperasi</label>
-              <input type="range" id="sl-coops" min="5" max="30" step="1" value="10" />
-            </div>
-            <div class="slider-group">
-              <label for="sl-conv">Asumsi Biaya Pendampingan Konvensional/Koperasi/Thn: <strong id="val-conv">Rp22.000.000</strong></label>
-              <input type="range" id="sl-conv" min="10000000" max="35000000" step="1000000" value="22000000" />
-            </div>
-            <div class="slider-group">
-              <label for="sl-adopt">Tingkat Adopsi Aktif Koperasi: <strong id="val-adopt">75%</strong></label>
-              <input type="range" id="sl-adopt" min="40" max="95" step="5" value="75" />
-            </div>
-            <div class="slider-group">
-              <label for="sl-opex">Faktor Eskalasi OPEX: <strong id="val-opex">1,00x</strong></label>
-              <input type="range" id="sl-opex" min="0.85" max="1.35" step="0.05" value="1.00" />
-            </div>
-          </div>
-
-          <div class="sim-results" id="econ-output"></div>
-        </div>
+      <div class="pane">
+        <div id="corpus-accordion" class="accordion-list"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>PANDU-HIJAU | Prototipe Pendukung Naskah Esai IEC ESCAPE UI 2026 (Subtema AI)</div>
-      <div>Sumber Korpus Hukum: EUR-Lex Regulation (EU) 2023/1115 &amp; Regulation (EU) 2025/2650</div>
+    <div class="container footer-grid">
+      <div>
+        <strong>PANDU-HIJAU</strong> &middot; Tim Betelguese, President University (IT &amp; IRE)<br />
+        <span>Purwarupa pendukung naskah esai Insightnovation Essay Competition (IEC) ESCAPE UI 2026.</span>
+      </div>
+      <div class="footer-right">
+        <div>Korpus: EUR-Lex Regulation (EU) 2023/1115 &amp; (EU) 2025/2650</div>
+        <div>Referensi Ilmiah: 100% Open Access &amp; Crossref Verified</div>
+      </div>
     </div>
   </footer>
 

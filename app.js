@@ -1,6 +1,5 @@
-// PANDU-HIJAU: Client-side Hybrid-RAG (BM25 + TF-IDF + Precision Lexicon + RRF
-// + Calibrated Selective Abstention Gate tau=0.193), Adaptive Competency Diagnostic,
-// and Pilot Economics Simulator.
+// PANDU-HIJAU — Client-Side Hybrid-RAG Workbench, Adaptive Competency Diagnostic,
+// Inline SVG Telemetry Visualizations, Economics DCF Simulator, and Corpus Explorer.
 
 const CORPUS = [
   {
@@ -9,7 +8,7 @@ const CORPUS = [
     title: "Definisi Bebas Deforestasi dan Tanggal Batas (Cut-off Date)",
     text_en: "Deforestation-free means that the relevant products contain, have been fed with or have been made using, relevant commodities that were produced on land that has not been subject to deforestation after 31 December 2020. Relevant commodities shall not be placed on the Union market unless deforestation-free, legal under country of production laws, and covered by a due diligence statement.",
     text_id: "Produk bebas deforestasi berarti komoditas relevan diproduksi di atas lahan yang tidak mengalami deforestasi atau alih fungsi hutan setelah tanggal batas 31 Desember 2020. Komoditas kopi yang masuk pasar Uni Eropa wajib memenuhi tiga syarat utama: bebas deforestasi, legal sesuai hukum negara produsen, dan dilengkapi pernyataan uji tuntas.",
-    action_tip: "Kumpulkan bukti historis kebun sebelum 31 Desember 2020 (citra satelit arsip/surat keterangan desa) bersama pendamping PLUT.",
+    action_tip: "Kumpulkan bukti historis kebun sebelum 31 Desember 2020 (arsip citra satelit atau surat keterangan desa) bersama pendamping PLUT.",
     tags: ["cutoff", "deforestasi", "31 desember 2020", "tanggal batas", "tebang hutan", "pembukaan hutan", "syarat utama"]
   },
   {
@@ -45,7 +44,7 @@ const CORPUS = [
     title: "Tiga Tahap Proses Uji Tuntas (Due Diligence)",
     text_en: "Due diligence shall include three mandatory steps: (a) collection of information and documents (Article 9); (b) risk assessment measures (Article 10); and (c) risk mitigation measures (Article 11) when risk is not negligible.",
     text_id: "Proses uji tuntas terdiri atas tiga tahapan berurutan yang wajib dijalankan, yaitu pengumpulan informasi dan dokumen rantai pasok (Pasal 9), penilaian risiko ketidaksesuaian (Pasal 10), dan langkah mitigasi risiko apabila risiko belum dapat diabaikan (Pasal 11).",
-    action_tip: "Gunakan daftar periksa 3 tahap Pasal 8 sebagai SOP internal koperasi sebelum tanda tangan kontrak ekspor.",
+    action_tip: "Gunakan daftar periksa 3 tahap Pasal 8 sebagai SOP internal koperasi sebelum penandatanganan kontrak ekspor.",
     tags: ["tiga langkah", "tiga tahap", "urutan uji tuntas", "pasal 8", "prosedur due diligence"]
   },
   {
@@ -63,7 +62,7 @@ const CORPUS = [
     title: "Mitigasi Risiko dan Pendampingan Pemasok Kecil",
     text_en: "Where risk is more than negligible, operators must adopt risk mitigation procedures including requesting additional information, independent audits, or supporting compliance of suppliers, in particular smallholders, through capacity building and investments.",
     text_id: "Jika penilaian risiko menunjukkan risiko belum dapat diabaikan, operator wajib melakukan mitigasi sebelum ekspor, termasuk permintaan informasi tambahan, survei atau audit independen, dan dukungan peningkatan kapasitas serta investasi kepatuhan bagi petani kecil pemasok.",
-    action_tip: "Negosiasikan dukungan biaya pemetaan dan pelatihan kepatuhan bersama pembeli (buyer) Eropa merujuk klausul Pasal 11.",
+    action_tip: "Negosiasikan dukungan biaya pemetaan dan pelatihan kepatuhan bersama pembeli Eropa merujuk klausul Pasal 11.",
     tags: ["mitigasi risiko", "audit independen", "peningkatan kapasitas", "dukungan pembeli", "pasal 11"]
   },
   {
@@ -72,7 +71,7 @@ const CORPUS = [
     title: "Kewajiban Penyimpanan Dokumen 5 Tahun dan Pelaporan Tahunan",
     text_en: "Operators shall keep information, risk assessments, and mitigation records for at least 5 years from placing products on the market, and non-SME operators must publicly report annually on their due diligence system.",
     text_id: "Operator wajib menyimpan seluruh arsip catatan uji tuntas, bukti informasi, dan dokumen mitigasi selama minimal lima tahun sejak tanggal penempatan pasar. Operator non-UMKM juga wajib memublikasikan laporan tahunan secara terbuka mengenai sistem uji tuntas mereka.",
-    action_tip: "Simpan cadangan digital (cloud & luring) seluruh bukti panen, koordinat, dan faktur jual-beli minimal 5 tahun.",
+    action_tip: "Simpan cadangan digital (cloud dan luring) seluruh bukti panen, koordinat, dan faktur jual-beli minimal 5 tahun.",
     tags: ["simpan dokumen", "arsip lima tahun", "5 tahun", "laporan tahunan publik", "pasal 12"]
   },
   {
@@ -135,7 +134,7 @@ const CORPUS = [
     title: "Kedudukan Sertifikasi Sukarela (Fairtrade, Rainforest Alliance, Organik)",
     text_en: "Third-party verified certification schemes may be used as complementary information in risk assessment under Article 10, but do not substitute the operator legal responsibility to collect geolocation and submit a due diligence statement.",
     text_id: "Sertifikasi pihak ketiga sukarela seperti Fairtrade, Rainforest Alliance, atau Organik dapat dipakai sebagai informasi pelengkap penilaian risiko Pasal 10, namun tidak menggantikan tanggung jawab hukum mengumpulkan geolokasi dan menyerahkan DDS.",
-    action_tip: "Manfaatkan data keanggotaan sertifikasi sukarela yang sudah dimiliki sebagai pendukung audit, namun tetap lengkapi koordinat GPS tiap kebun.",
+    action_tip: "Manfaatkan data keanggotaan sertifikasi sukarela sebagai pendukung audit, namun tetap lengkapi koordinat GPS tiap kebun.",
     tags: ["sertifikasi sukarela", "fairtrade", "rainforest alliance", "organik", "pelengkap penilaian risiko"]
   },
   {
@@ -242,11 +241,15 @@ function tokenize(text, sw = STOPWORDS) {
 
 function expandQuery(query) {
   const low = query.toLowerCase();
+  const matched = [];
   const extras = [];
   for (const [k, v] of Object.entries(PRECISION_LEXICON)) {
-    if (low.includes(k)) extras.push(v);
+    if (low.includes(k)) {
+      matched.push(k);
+      extras.push(v);
+    }
   }
-  return `${query} ${query} ${extras.join(" ")}`.trim();
+  return { expanded: `${query} ${query} ${extras.join(" ")}`.trim(), matched };
 }
 
 function buildBM25(docsTokens) {
@@ -328,7 +331,7 @@ const tfidfGate = buildTfidfCosine(fullDocStrings.map(d => tokenize(d, DOMAIN_GE
 
 function runHybridRag(query) {
   const t0 = performance.now();
-  const qExp = expandQuery(query);
+  const { expanded: qExp, matched } = expandQuery(query);
   const sBm25 = bm25Full(tokenize(qExp));
   const sWord = tfidfWord(tokenize(qExp));
   const sChar = tfidfChar(charNgrams(query));
@@ -351,197 +354,383 @@ function runHybridRag(query) {
   const order = rankScore.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
   const topIdx = order[0][1];
 
-  // Calibrated evidence score for selective abstention gate
   const qGateTok = tokenize(query, DOMAIN_GENERIC_SW);
   const gBm = bm25Gate(qGateTok);
   const gCos = qGateTok.length ? tfidfGate(qGateTok) : CORPUS.map(() => 0);
   const evRaw = 0.50 * (Math.min(gBm[topIdx], 10.0) / 10.0) + 0.50 * gCos[topIdx];
-  let lexHits = 0;
-  const qLow = query.toLowerCase();
-  Object.keys(PRECISION_LEXICON).forEach(k => { if (qLow.includes(k)) lexHits++; });
-  const evidenceScore = Math.min(1.0, evRaw + 0.08 * Math.min(lexHits, 2));
+  const evidenceScore = Math.min(1.0, evRaw + 0.08 * Math.min(matched.length, 2));
   const latencyMs = performance.now() - t0;
 
   return {
     abstained: evidenceScore < TAU,
     evidenceScore,
     latencyMs,
-    lexHits,
+    matchedLexicon: matched,
     topDocs: order.slice(0, 3).map(([sc, idx]) => ({
       doc: CORPUS[idx],
       rankScore: sc,
       bm25: sBm25[idx],
-      sem: sSem[idx]
+      sem: sSem[idx],
+      rrf: rrf[idx]
     }))
   };
 }
 
+function fmtNum(val, dec = 3) {
+  return val.toFixed(dec).replace(".", ",");
+}
+
 function renderRag(query) {
   const out = document.getElementById("rag-output");
+  const pill = document.getElementById("rag-latency-pill");
   if (!query.trim()) {
-    out.className = "output-empty";
-    out.textContent = "Masukkan pertanyaan terlebih dahulu.";
+    pill.textContent = "Menunggu masukan";
+    out.innerHTML = `<div class="empty-state"><div class="empty-title">Masukkan pertanyaan terlebih dahulu</div><p>Ketik pertanyaan atau pilih salah satu skenario uji di panel kiri.</p></div>`;
     return;
   }
+
   const res = runHybridRag(query);
-  out.className = "";
   const top = res.topDocs[0].doc;
+  const pctWidth = Math.min(100, Math.round(res.evidenceScore * 100));
+  const tauPct = Math.round(TAU * 100);
+  pill.textContent = `Retrieval ${fmtNum(res.latencyMs, 2)} ms · Skor ${fmtNum(res.evidenceScore, 3)}`;
+
+  const meterHtml = `
+    <div class="meter-block">
+      <div class="meter-labels">
+        <span>Skor Bukti Regulasi Terkalibrasi: <strong>${fmtNum(res.evidenceScore, 3)}</strong></span>
+        <span>Glosarium cocok: ${res.matchedLexicon.length ? res.matchedLexicon.join(", ") : "tidak ada"}</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill ${res.abstained ? "is-abstain" : ""}" style="width:${pctWidth}%"></div>
+        <div class="meter-tau-line" style="left:${tauPct}%" title="Ambang kalibrasi tau = 0,193"></div>
+      </div>
+      <div class="meter-tau-caption">
+        <span>0,000 (Luar Cakupan / Abstain)</span>
+        <span>Ambang tau = 0,193</span>
+        <span>1,000 (Bukti Kuat)</span>
+      </div>
+    </div>
+  `;
+
+  const traceRows = res.topDocs.map((item, i) => `
+    <tr>
+      <td class="mono">#${i + 1}</td>
+      <td><strong>${item.doc.id}</strong><br/><span style="color:#6b7280;font-size:11.5px;">${item.doc.article}</span></td>
+      <td class="num">${fmtNum(item.bm25, 2)}</td>
+      <td class="num">${fmtNum(item.sem, 3)}</td>
+      <td class="num">${fmtNum(item.rankScore, 3)}</td>
+    </tr>
+  `).join("");
+
+  const traceTable = `
+    <div class="trace-section">
+      <div class="trace-heading">Transparansi Peringkat Top-3 Kandidat (BM25 + TF-IDF + RRF)</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Klausul Kandidat</th>
+              <th class="num">BM25</th>
+              <th class="num">TF-IDF</th>
+              <th class="num">Skor Gab.</th>
+            </tr>
+          </thead>
+          <tbody>${traceRows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
 
   if (res.abstained) {
     out.innerHTML = `
-      <div class="status-line status-abstain">
-        STATUS: PENOLAKAN SELEKTIF (ABSTAIN) | Skor Bukti = ${res.evidenceScore.toFixed(3)} &lt; Ambang tau (${TAU.toFixed(3)}) | Retrieval = ${res.latencyMs.toFixed(2)} ms
+      <div class="verdict-banner verdict-abstain">
+        <div class="verdict-head">
+          <span>KEPUTUSAN GATE: PENOLAKAN SELEKTIF (ABSTAIN)</span>
+          <span>${fmtNum(res.evidenceScore, 3)} &lt; tau (0,193)</span>
+        </div>
       </div>
-      <div class="answer-box">
-        <h3>Sistem Menahan Jawaban untuk Mencegah Halusinasi Regulasi</h3>
+      ${meterHtml}
+      <div class="answer-article">
+        <h3>Sistem Menahan Jawaban untuk Mencegah Halusinasi Pasal</h3>
         <p>
-          Pertanyaan Anda tidak memiliki kecukupan bukti regulasi pada korpus Regulasi (UE) 2023/1115 &amp; 2025/2650,
-          atau menggunakan istilah dialek daerah/topik di luar cakupan EUDR.
+          Pertanyaan yang diajukan tidak memiliki dukungan bukti regulasi yang memadai pada korpus
+          <strong>Regulasi (UE) 2023/1115 &amp; 2025/2650</strong>, atau mengandung kosakata dialek daerah
+          yang belum terpetakan dalam glosarium presisi.
         </p>
-        <p>
-          <strong>Tindakan yang Disarankan (Jalur Eskalasi Manusia):</strong> Konsultasikan langsung dengan
-          penyuluh ekspor <strong>PPEJP Kementerian Perdagangan</strong> atau pendamping <strong>PLUT-KUMKM</strong> setempat.
-        </p>
+        <div class="action-callout">
+          <strong>Jalur Eskalasi Manusia:</strong> Teruskan pertanyaan ini kepada penyuluh ekspor
+          <strong>PPEJP Kementerian Perdagangan</strong> atau pendamping <strong>PLUT-KUMKM</strong> agar
+          pelaku UMKM memperoleh penjelasan sah tanpa risiko salah tafsir hukum.
+        </div>
       </div>
-      <div class="log-box">LOG TRANSPARANSI VERIFIKASI:
-- Kueri: "${query}"
-- Hit Glosarium Regulasi Presisi: ${res.lexHits} istilah
-- Skor Bukti Terkalibrasi: ${res.evidenceScore.toFixed(3)} (ambang minimum: ${TAU.toFixed(3)})
-- Kandidat terdekat (tidak ditampilkan sebagai jawaban): ${top.id} (${top.article})
-- Latensi Komputasi Retrieval+Gate: ${res.latencyMs.toFixed(2)} ms</div>
+      ${traceTable}
     `;
     return;
   }
 
-  const altHtml = res.topDocs.slice(1).map(x => `<li><strong>${x.doc.article}</strong>: ${x.doc.title}</li>`).join("");
   out.innerHTML = `
-    <div class="status-line status-ok">
-      STATUS: TERTAMBAT PASAL (GROUNDED) | Skor Bukti = ${res.evidenceScore.toFixed(3)} &ge; tau (${TAU.toFixed(3)}) | Retrieval = ${res.latencyMs.toFixed(2)} ms
+    <div class="verdict-banner verdict-ok">
+      <div class="verdict-head">
+        <span>KEPUTUSAN GATE: TERTAMBAT PASAL RESMI (GROUNDED)</span>
+        <span>${fmtNum(res.evidenceScore, 3)} &ge; tau (0,193)</span>
+      </div>
     </div>
-    <div class="answer-box">
+    ${meterHtml}
+    <div class="answer-article">
       <h3>${top.title}</h3>
       <p>${top.text_id}</p>
-      <div class="clause-quote">
-        <strong>Rujukan Resmi:</strong> ${top.article}<br/>
-        <em>"${top.text_en}"</em>
+      <div class="legal-blockquote">
+        <div class="legal-ref-label">RUJUKAN OTENTIK: ${top.article}</div>
+        <div class="legal-en">"${top.text_en}"</div>
       </div>
-      <p><strong>Langkah Praktis Koperasi/UMKM:</strong> ${top.action_tip}</p>
+      <div class="action-callout">
+        <strong>Langkah Praktis Koperasi / UMKM:</strong> ${top.action_tip}
+      </div>
     </div>
-    <div class="answer-box">
-      <h3>Pasal Terkait Lainnya (Top-3 Retrieval)</h3>
-      <ul style="margin:6px 0 0; padding-left:18px;">${altHtml}</ul>
-    </div>
-    <div class="log-box">LOG TRANSPARANSI VERIFIKASI:
-- ID Klausul Utama: ${top.id}
-- Hit Glosarium Regulasi Presisi: ${res.lexHits} istilah
-- Skor Bukti Terkalibrasi: ${res.evidenceScore.toFixed(3)} (ambang tau: ${TAU.toFixed(3)})
-- Latensi Retrieval+Gate (peramban): ${res.latencyMs.toFixed(2)} ms
-- Catatan: Waktu generasi bahasa oleh LLM model terbuka (~1-4 dtk) &amp; verifikasi lapangan (hari-minggu) terpisah.</div>
+    ${traceTable}
   `;
 }
 
 // ==============================================================================
-// TAB 2: ADAPTIVE COMPETENCY DIAGNOSTIC
+// TAB 2: ADAPTIVE COMPETENCY DIAGNOSTIC & EXPANDABLE MICROLEARNING
 // ==============================================================================
 const DIAG_QUESTIONS = [
   {
     id: "geoloc",
+    short: "Geolokasi Lahan",
     dim: "1. Geolokasi Petak Kebun (Pasal 9)",
-    q: "Apakah koperasi/UMKM sudah memiliki titik GPS (lahan <=4 ha) atau peta poligon (lahan >4 ha) dalam format WGS 84 / GeoJSON?",
-    module: "Modul Mikro M1 (5 mnt): Praktik Pemetaan Titik GPS 6 Desimal & Ekspor GeoJSON Luring"
+    q: "Apakah koperasi sudah merekam titik GPS (lahan <=4 ha) atau peta poligon (>4 ha) berformat WGS 84 / GeoJSON?",
+    module: "M1 · Pemetaan Titik GPS 6 Desimal & Ekspor GeoJSON Luring",
+    steps: [
+      "Pisahkan daftar kebun anggota <= 4 hektare (cukup 1 titik tengah) vs > 4 hektare (wajib keliling poligon).",
+      "Rekam koordinat lintang dan bujur minimal 6 angka desimal pada sistem koordinat WGS 84 (EPSG:4326).",
+      "Simpan dan validasi topologi file GeoJSON menggunakan perangkat GPS bersama di PLUT-KUMKM."
+    ]
   },
   {
     id: "cutoff",
+    short: "Bebas Deforestasi",
     dim: "2. Bukti Bebas Deforestasi Pasca-2020 (Pasal 2 & 3)",
-    q: "Apakah riwayat pemanfaatan lahan kebun kopi anggota sebelum 31 Desember 2020 sudah terdokumentasi?",
-    module: "Modul Mikro M2 (5 mnt): Memahami Cut-Off 31 Des 2020 dan Bukti Agroforestri Kopi Rakyat"
+    q: "Apakah riwayat kebun kopi anggota sebelum batas 31 Desember 2020 sudah terdokumentasi?",
+    module: "M2 · Verifikasi Cut-Off 31 Des 2020 & Bukti Agroforestri",
+    steps: [
+      "Cocokkan titik GPS kebun dengan arsip tutupan lahan 2020 untuk memastikan tidak ada konversi hutan baru.",
+      "Catat keberadaan pohon penaung agroforestri kopi lama agar tidak keliru dibaca citra satelit.",
+      "Siapkan surat pernyataan riwayat tanam kolektif yang ditandatangani pengurus koperasi dan perangkat desa."
+    ]
   },
   {
     id: "legal",
-    dim: "3. Legalitas Alas Hak & Ketenagakerjaan (Pasal 3)",
-    q: "Apakah dokumen alas hak lahan anggota (SHM/SKT/Izin Perhutanan Sosial) serta kepatuhan hukum lokal sudah terdata?",
-    module: "Modul Mikro M3 (5 mnt): Inventarisasi Alas Hak Petani Rakyat & Kepatuhan Hukum Produsen"
+    short: "Legalitas Lahan",
+    dim: "3. Legalitas Alas Hak & Hukum Produsen (Pasal 3)",
+    q: "Apakah dokumen alas hak (SHM/SKT/Perhutanan Sosial) dan kepatuhan ketenagakerjaan sudah terdata?",
+    module: "M3 · Inventarisasi Alas Hak Rakyat & Kepatuhan Hukum Lokal",
+    steps: [
+      "Kumpulkan salinan digital alas hak sah anggota (SHM, SKT desa, atau SK Perhutanan Sosial).",
+      "Catat daftar tenaga kerja panen guna memastikan kepatuhan upah dan bebas pekerja anak.",
+      "Tautkan nomor identitas alas hak dengan kode ID petak kebun pada basis data koperasi."
+    ]
   },
   {
     id: "segregasi",
+    short: "Segregasi Lot",
     dim: "4. Segregasi Lot Panen di Pengepul (Pasal 10)",
-    q: "Apakah biji kopi dari kebun bergeolokasi dipisahkan secara fisik dari biji kopi yang belum diketahui asalnya?",
-    module: "Modul Mikro M4 (5 mnt): Prosedur Segregasi Karung & Pengkodean Batch Anti-Mixing di Pengepul"
+    q: "Apakah biji kopi dari kebun bergeolokasi dipisahkan fisik dari biji kopi yang belum diketahui asalnya?",
+    module: "M4 · SOP Segregasi Karung & Kode Batch Anti-Mixing",
+    steps: [
+      "Sediakan area penyimpanan dan timbangan terpisah bagi lot kopi yang telah memiliki koordinat GPS.",
+      "Tempelkan label kode batch pada setiap karung (ID Koperasi - ID Kelompok Tani - Bulan Panen).",
+      "Larang pencampuran biji kopi asal tidak terdata sebelum pengiriman ke eksportir."
+    ]
   },
   {
     id: "dds",
+    short: "Struktur Data DDS",
     dim: "5. Literasi Pernyataan Uji Tuntas / DDS (Pasal 4 & 8)",
-    q: "Apakah pengelola koperasi memahami data wajib yang diminta importir Eropa untuk pengisian DDS di portal TRACES?",
-    module: "Modul Mikro M5 (5 mnt): Struktur Data Paket Uji Tuntas (HS 0901, Berat Bersih, Rentang Panen)"
+    q: "Apakah pengelola memahami paket data wajib (HS 0901, berat bersih, musim panen) untuk TRACES?",
+    module: "M5 · Penyusunan Paket Data Uji Tuntas bagi Importir UE",
+    steps: [
+      "Verifikasi kode HS produk kopi pada dokumen PEB (kelompok HS 0901: green bean, sangrai, atau cascara).",
+      "Lampirkan berat bersih (kg), rentang bulan panen, kontak pemasok, dan file GeoJSON tervalidasi.",
+      "Simpan nomor referensi DDS yang diterbitkan importir Eropa sebagai bukti ketertelusuran transaksi."
+    ]
   },
   {
     id: "arsip",
+    short: "Arsip 5 Tahun",
     dim: "6. Tata Kelola Arsip 5 Tahun (Pasal 12)",
-    q: "Apakah koperasi memiliki sistem penyimpanan bukti transaksi, peta, dan catatan panen terarsip untuk 5 tahun?",
-    module: "Modul Mikro M6 (5 mnt): Manajemen Arsip Digital & Cetak 5 Tahun Berbiaya Rendah di Koperasi"
+    q: "Apakah koperasi memiliki sistem penyimpanan bukti panen, peta, dan faktur secara terarsip selama 5 tahun?",
+    module: "M6 · Manajemen Arsip Digital & Cetak 5 Tahun Koperasi",
+    steps: [
+      "Beri nama folder standar per musim panen (mis. 2026-Q4_KoperasiX_Lot01).",
+      "Simpan salinan ganda: satu di penyimpanan awan gratis/PLUT dan satu di map cetak/disk luring koperasi.",
+      "Lakukan audit kelengkapan arsip setiap 6 bulan sebelum musim ekspor berikutnya."
+    ]
   }
 ];
 
-function initDiagnostic() {
-  const form = document.getElementById("diag-form");
-  form.innerHTML = DIAG_QUESTIONS.map(d => `
-    <div class="diag-item">
-      <label for="sel-${d.id}">${d.dim}</label>
-      <div class="muted" style="margin-bottom:6px;">${d.q}</div>
-      <select id="sel-${d.id}">
-        <option value="0">0 - Belum tahu / belum tersedia sama sekali</option>
-        <option value="1">1 - Sebagian berjalan / masih parsial (&lt;50% anggota)</option>
-        <option value="2">2 - Sudah terdata lengkap dan terverifikasi</option>
-      </select>
+const diagState = {};
+DIAG_QUESTIONS.forEach(d => { diagState[d.id] = 0; });
+
+function renderDiagnosticForm() {
+  const container = document.getElementById("diag-form");
+  container.innerHTML = DIAG_QUESTIONS.map(d => `
+    <div class="diag-card">
+      <div class="diag-dim">${d.dim}</div>
+      <div class="diag-question">${d.q}</div>
+      <div class="seg-control" role="group" aria-label="${d.dim}">
+        <button type="button" class="seg-btn ${diagState[d.id] === 0 ? "active" : ""}" data-id="${d.id}" data-val="0">Belum Ada</button>
+        <button type="button" class="seg-btn ${diagState[d.id] === 1 ? "active" : ""}" data-id="${d.id}" data-val="1">Parsial (&lt;50%)</button>
+        <button type="button" class="seg-btn ${diagState[d.id] === 2 ? "active" : ""}" data-id="${d.id}" data-val="2">Lengkap</button>
+      </div>
     </div>
   `).join("");
+
+  container.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      diagState[btn.dataset.id] = parseInt(btn.dataset.val, 10);
+      renderDiagnosticForm();
+      renderDiagnosticOutput();
+    });
+  });
 }
 
-function evalDiagnostic() {
+function renderDiagnosticOutput() {
   const out = document.getElementById("diag-output");
+  const meta = document.getElementById("diag-status-meta");
   let total = 0;
   const gaps = [];
+
   DIAG_QUESTIONS.forEach(d => {
-    const val = parseInt(document.getElementById(`sel-${d.id}`).value, 10);
-    total += val;
-    if (val < 2) gaps.push({ ...d, score: val, priority: val === 0 ? "PRIORITAS TINGGI" : "PENGUATAN" });
+    const sc = diagState[d.id];
+    total += sc;
+    if (sc < 2) gaps.push({ ...d, score: sc });
   });
+
   const pct = Math.round((total / (DIAG_QUESTIONS.length * 2)) * 100);
-  let level = "Dasar (Perlu Pendampingan Intensif)";
-  if (pct >= 80) level = "Siap Uji Tuntas (Verifikasi Akhir)";
-  else if (pct >= 45) level = "Menengah (Perlu Penutupan Celah)";
+  meta.textContent = `Indeks ${pct} / 100`;
+
+  let level = "Tahap Dasar: Perlu Pendampingan Intensif";
+  let verdictCls = "verdict-abstain";
+  if (pct >= 80) {
+    level = "Siap Uji Tuntas: Verifikasi Akhir Pra-Ekspor";
+    verdictCls = "verdict-ok";
+  } else if (pct >= 45) {
+    level = "Tahap Menengah: Fokus Penutupan Celah Kritis";
+  }
+
+  const barsHtml = DIAG_QUESTIONS.map(d => {
+    const p = diagState[d.id] * 50;
+    return `
+      <div class="bar-row">
+        <span class="bar-label">${d.short}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div>
+        <span class="bar-val">${p}%</span>
+      </div>
+    `;
+  }).join("");
 
   gaps.sort((a, b) => a.score - b.score);
-  const modHtml = gaps.length
+  const modulesHtml = gaps.length
     ? gaps.map((g, idx) => `
-        <div class="module-item">
-          <div class="mod-head">
-            <span>Rute #${idx + 1}: ${g.module}</span>
-            <span>[${g.priority}]</span>
+        <div class="micro-item ${idx === 0 ? "open" : ""}">
+          <button type="button" class="micro-trigger">
+            <span class="micro-title">Rute #${idx + 1}: ${g.module}</span>
+            <span class="micro-meta">
+              <span class="${g.score === 0 ? "priority-high" : ""}">${g.score === 0 ? "PRIORITAS TINGGI" : "PENGUATAN"}</span>
+              <span>5 mnt</span>
+            </span>
+          </button>
+          <div class="micro-body">
+            <div><strong>Langkah Inti Modul:</strong></div>
+            <ol class="micro-steps">${g.steps.map(s => `<li>${s}</li>`).join("")}</ol>
           </div>
-          <div class="muted" style="margin:0;">Menutup celah pada dimensi: ${g.dim}</div>
         </div>
       `).join("")
-    : `<div class="status-line status-ok">Seluruh 6 dimensi berada pada level terverifikasi. Lanjutkan ke simulasi paket data DDS bersama importir/PPEJP.</div>`;
+    : `<div class="verdict-banner verdict-ok"><div class="verdict-head"><span>SELURUH 6 DIMENSI LENGKAP</span><span>SIAP VERIFIKASI PPEJP</span></div></div>`;
 
-  out.className = "";
   out.innerHTML = `
-    <div class="score-summary">
-      <div class="metric-tile"><div class="m-label">Indeks Kesiapan</div><div class="m-val">${pct}/100</div></div>
-      <div class="metric-tile"><div class="m-label">Celah Terdeteksi</div><div class="m-val">${gaps.length} / 6</div></div>
-      <div class="metric-tile"><div class="m-label">Estimasi Belajar Mikro</div><div class="m-val">${gaps.length * 5} mnt</div></div>
+    <div class="summary-row">
+      <div class="summary-cell"><div class="summary-label">Indeks Kesiapan</div><div class="summary-val">${pct}/100</div></div>
+      <div class="summary-cell"><div class="summary-label">Celah Terdeteksi</div><div class="summary-val">${gaps.length} / 6</div></div>
+      <div class="summary-cell"><div class="summary-label">Durasi Modul</div><div class="summary-val">${gaps.length * 5} mnt</div></div>
     </div>
-    <div class="status-line ${pct >= 80 ? "status-ok" : "status-abstain"}">
-      KLASIFIKASI KOMPETENSI: ${level}
+    <div class="verdict-banner ${verdictCls}">
+      <div class="verdict-head"><span>${level}</span><span>${pct}%</span></div>
     </div>
-    <h3 style="font-size:14px; margin:10px 0 8px;">Rute Pembelajaran Mikro Adaptif yang Direkomendasikan</h3>
-    ${modHtml}
+    <div class="trace-heading">Profil Skor per Dimensi</div>
+    <div class="bar-profile">${barsHtml}</div>
+    <div class="trace-heading">Rute Belajar Mikro Adaptif (Klik Modul untuk Membuka Materi)</div>
+    <div>${modulesHtml}</div>
+  `;
+
+  out.querySelectorAll(".micro-trigger").forEach(tr => {
+    tr.addEventListener("click", () => tr.parentElement.classList.toggle("open"));
+  });
+}
+
+// ==============================================================================
+// TAB 3: INLINE MONOCHROME SVG BENCHMARK CHART & INTERACTIVE ECONOMICS SIMULATOR
+// ==============================================================================
+function renderBenchmarkSvg() {
+  const rows = [
+    { name: "BM25 Teks EN", r1: 75.0, oos: 75.0, stress: 62.5 },
+    { name: "TF-IDF ID Polos", r1: 100.0, oos: 100.0, stress: 62.5 },
+    { name: "Ablasi Tanpa Gate", r1: 100.0, oos: 100.0, stress: 75.0 },
+    { name: "PANDU-HIJAU Penuh", r1: 100.0, oos: 8.3, stress: 62.5 }
+  ];
+
+  const W = 740, H = 220, padL = 42, padR = 16, padT = 26, padB = 46;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const groupW = chartW / rows.length;
+  const bw = 26;
+
+  let grid = "";
+  [0, 25, 50, 75, 100].forEach(v => {
+    const y = padT + chartH - (v / 100) * chartH;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="2,2" />`;
+    grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b7280">${v}%</text>`;
+  });
+
+  let bars = "";
+  rows.forEach((d, i) => {
+    const cx = padL + i * groupW + groupW / 2;
+    const h1 = (d.r1 / 100) * chartH;
+    const h2 = (d.stress / 100) * chartH;
+    const h3 = (d.oos / 100) * chartH;
+
+    bars += `<rect x="${cx - bw * 1.5 - 3}" y="${padT + chartH - h1}" width="${bw}" height="${h1}" fill="#1e3a5f" />`;
+    bars += `<text x="${cx - bw - 3}" y="${padT + chartH - h1 - 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#111827">${d.r1.toFixed(0)}%</text>`;
+
+    bars += `<rect x="${cx - bw * 0.5}" y="${padT + chartH - h2}" width="${bw}" height="${h2}" fill="#94a3b8" />`;
+    bars += `<text x="${cx}" y="${padT + chartH - h2 - 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#111827">${String(d.stress).replace(".", ",")}%</text>`;
+
+    bars += `<rect x="${cx + bw * 0.5 + 3}" y="${padT + chartH - h3}" width="${bw}" height="${h3}" fill="#ffffff" stroke="#111827" stroke-width="1.2" />`;
+    bars += `<text x="${cx + bw + 3}" y="${padT + chartH - h3 - 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="${i === 3 ? "700" : "400"}" fill="#111827">${String(d.oos).replace(".", ",")}%</text>`;
+
+    bars += `<text x="${cx}" y="${H - 22}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="${i === 3 ? "700" : "500"}" fill="#111827">${d.name}</text>`;
+  });
+
+  document.getElementById("svg-benchmark-chart").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin:0 auto;" role="img" aria-label="Grafik Perbandingan 4 Sistem Retrieval">
+      ${grid}
+      <line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="#1f2937" stroke-width="1" />
+      ${bars}
+      <g transform="translate(${padL}, 10)">
+        <rect x="0" y="-7" width="10" height="10" fill="#1e3a5f" />
+        <text x="15" y="2" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#374151">Recall@1 Standar (n=36)</text>
+        <rect x="175" y="-7" width="10" height="10" fill="#94a3b8" />
+        <text x="190" y="2" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#374151">Recall@1 Uji Stres (n=8)</text>
+        <rect x="355" y="-7" width="10" height="10" fill="#ffffff" stroke="#111827" stroke-width="1.2" />
+        <text x="370" y="2" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#374151">Halusinasi-Proksi OOS (n=12, rendah = lebih baik)</text>
+      </g>
+    </svg>
   `;
 }
 
-// ==============================================================================
-// TAB 3: ECONOMICS SIMULATOR
-// ==============================================================================
 function fmtRp(num) {
   const sign = num < 0 ? "-" : "";
   return sign + "Rp" + Math.abs(Math.round(num)).toLocaleString("id-ID");
@@ -553,16 +742,13 @@ function updateEcon() {
   const adopt = parseInt(document.getElementById("sl-adopt").value, 10) / 100;
   const opMult = parseFloat(document.getElementById("sl-opex").value);
 
-  document.getElementById("val-coops").textContent = nCoops;
+  document.getElementById("val-coops").textContent = `${nCoops} koperasi`;
   document.getElementById("val-conv").textContent = fmtRp(convCost);
   document.getElementById("val-adopt").textContent = `${Math.round(adopt * 100)}%`;
-  document.getElementById("val-opex").textContent = `${opMult.toFixed(2)}x`;
+  document.getElementById("val-opex").textContent = `${opMult.toFixed(2).replace(".", ",")}x`;
 
-  // CAPEX scales with shared GPS devices (Rp2.4M/coop) + fixed software/corpus/training (Rp44.5M)
   const capex = 44500000 + nCoops * 2400000;
-  // OPEX scales with cadre incentives + offline printing (Rp4.76M/coop) + fixed cloud/maintenance (Rp22.4M)
   const opex = (22400000 + nCoops * 4760000) * opMult;
-
   const r = 0.08;
   const pvc = capex + opex / (1 + r) + opex / ((1 + r) ** 2) + opex / ((1 + r) ** 3);
   const b1 = (nCoops * adopt * 0.70) * convCost;
@@ -571,63 +757,172 @@ function updateEcon() {
   const pvb = b1 / (1 + r) + b2 / ((1 + r) ** 2) + b3 / ((1 + r) ** 3);
   const npv = pvb - pvc;
   const bcr = pvb / pvc;
-  const costPerPersonY1 = (capex + opex) / (nCoops * 50);
+  const costY1 = (capex + opex) / (nCoops * 50);
 
-  const gateStatus = bcr >= 1.0
-    ? "LAYAK EKONOMIS (BCR >= 1,0 | Lanjut Evaluasi Pilot)"
-    : "DI BAWAH AMBANG (BCR < 1,0 | Picu Evaluasi Stop/Go Gate)";
+  const bcrPct = Math.min(100, Math.round((bcr / 3.0) * 100));
+  const threshPct = Math.round((1.0 / 3.0) * 100);
+  const isOk = bcr >= 1.0;
 
   document.getElementById("econ-output").innerHTML = `
-    <div class="score-summary">
-      <div class="metric-tile"><div class="m-label">BCR (3 Tahun)</div><div class="m-val">${bcr.toFixed(2)}</div></div>
-      <div class="metric-tile"><div class="m-label">NPV (3 Tahun)</div><div class="m-val" style="font-size:14px;">${fmtRp(npv)}</div></div>
-      <div class="metric-tile"><div class="m-label">Biaya/Peserta Thn-1</div><div class="m-val" style="font-size:14px;">${fmtRp(costPerPersonY1)}</div></div>
+    <div class="summary-row">
+      <div class="summary-cell"><div class="summary-label">BCR (3 Tahun)</div><div class="summary-val">${fmtNum(bcr, 2)}</div></div>
+      <div class="summary-cell"><div class="summary-label">NPV (3 Tahun)</div><div class="summary-val val-sm">${fmtRp(npv)}</div></div>
+      <div class="summary-cell"><div class="summary-label">Biaya/Peserta Thn-1</div><div class="summary-val val-sm">${fmtRp(costY1)}</div></div>
     </div>
-    <div class="status-line ${bcr >= 1.0 ? "status-ok" : "status-abstain"}">${gateStatus}</div>
-    <div class="log-box">RINCIAN KALKULASI DCF (r = 8%, 50 peserta/koperasi = ${nCoops * 50} peserta):
-- CAPEX Pilot (Tetap Rp44,5 jt + GPS Rp2,4 jt/koperasi) : ${fmtRp(capex)}
-- OPEX Tahunan (Tetap Rp22,4 jt + Kader/Cetak x ${opMult.toFixed(2)})  : ${fmtRp(opex)}
-- Present Value Biaya (3 Tahun)                         : ${fmtRp(pvc)}
-- Present Value Manfaat Penghematan Pendampingan (3 Thn): ${fmtRp(pvb)}
-- Keterangan: Angka merupakan proyeksi simulasi awal (bukan realisasi lapangan).</div>
+    <div class="verdict-banner ${isOk ? "verdict-ok" : "verdict-abstain"}">
+      <div class="verdict-head">
+        <span>${isOk ? "LAYAK EKONOMIS (BCR >= 1,0)" : "DI BAWAH AMBANG (PICU STOP/GO GATE)"}</span>
+        <span>${nCoops * 50} Peserta</span>
+      </div>
+    </div>
+    <div class="meter-block">
+      <div class="meter-labels">
+        <span>Posisi BCR Proyeksi: <strong>${fmtNum(bcr, 2)}</strong></span>
+        <span>Skala 0,00 - 3,00</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill ${isOk ? "" : "is-abstain"}" style="width:${bcrPct}%"></div>
+        <div class="meter-tau-line" style="left:${threshPct}%"></div>
+      </div>
+      <div class="meter-tau-caption">
+        <span>0,00</span>
+        <span>Ambang Kelayakan (BCR = 1,00)</span>
+        <span>3,00</span>
+      </div>
+    </div>
+    <div class="dcf-log">
+      <div class="dcf-row"><span>CAPEX Pilot (Tetap Rp44,5 jt + GPS Rp2,4 jt/kop)</span><strong>${fmtRp(capex)}</strong></div>
+      <div class="dcf-row"><span>OPEX Tahunan (Tetap Rp22,4 jt + Kader/Cetak)</span><strong>${fmtRp(opex)}</strong></div>
+      <div class="dcf-row"><span>Present Value Biaya (3 Tahun, r = 8%)</span><strong>${fmtRp(pvc)}</strong></div>
+      <div class="dcf-row"><span>Present Value Manfaat Penghematan (3 Tahun)</span><strong>${fmtRp(pvb)}</strong></div>
+      <div class="dcf-row"><span>Status Data</span><strong>Proyeksi Simulasi Awal (Bukan Realisasi)</strong></div>
+    </div>
   `;
 }
 
 // ==============================================================================
-// WIRING
+// TAB 4: CORPUS EXPLORER ACCORDION
 // ==============================================================================
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+function renderCorpusAccordion(filterText = "") {
+  const wrap = document.getElementById("corpus-accordion");
+  const q = filterText.trim().toLowerCase();
+  const list = q
+    ? CORPUS.filter(c =>
+        c.id.toLowerCase().includes(q) ||
+        c.article.toLowerCase().includes(q) ||
+        c.title.toLowerCase().includes(q) ||
+        c.text_id.toLowerCase().includes(q) ||
+        c.tags.some(t => t.includes(q))
+      )
+    : CORPUS;
+
+  if (!list.length) {
+    wrap.innerHTML = `<div style="padding:20px 0;color:#6b7280;font-size:13px;">Tidak ditemukan klausul yang cocok dengan kata kunci "${filterText}".</div>`;
+    return;
+  }
+
+  wrap.innerHTML = list.map((c, idx) => `
+    <div class="acc-item ${idx === 0 && !q ? "open" : ""}">
+      <button type="button" class="acc-trigger">
+        <span class="acc-id">${c.id}</span>
+        <span class="acc-title">${c.title}</span>
+        <span class="acc-toggle">${idx === 0 && !q ? "-" : "+"}</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-article-ref">${c.article}</div>
+        <p>${c.text_id}</p>
+        <div class="acc-en">"${c.text_en}"</div>
+        <p style="font-size:12.5px;color:#1e3a5f;"><strong>Tindakan Koperasi:</strong> ${c.action_tip}</p>
+      </div>
+    </div>
+  `).join("");
+
+  wrap.querySelectorAll(".acc-trigger").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.toggle("open");
+      btn.querySelector(".acc-toggle").textContent = isOpen ? "-" : "+";
+    });
+  });
+}
+
+// ==============================================================================
+// INITIALIZATION & EVENT WIRING
+// ==============================================================================
+document.querySelectorAll(".nav-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".nav-tab").forEach(t => {
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+    document.getElementById(`tab-${tab.dataset.tab}`).classList.add("active");
   });
 });
 
-document.getElementById("btn-search").addEventListener("click", () => {
-  renderRag(document.getElementById("query-input").value);
-});
-
+const queryInput = document.getElementById("query-input");
+document.getElementById("btn-search").addEventListener("click", () => renderRag(queryInput.value));
 document.getElementById("btn-clear").addEventListener("click", () => {
-  document.getElementById("query-input").value = "";
-  const out = document.getElementById("rag-output");
-  out.className = "output-empty";
-  out.textContent = "Belum ada kueri yang dijalankan. Pilih salah satu skenario uji atau ketik pertanyaan di panel kiri.";
+  queryInput.value = "";
+  document.getElementById("rag-latency-pill").textContent = "Siap menerima kueri";
+  document.getElementById("rag-output").innerHTML = `
+    <div class="empty-state">
+      <div class="empty-title">Belum ada kueri yang dianalisis</div>
+      <p>Pilih salah satu skenario uji di panel kiri atau ketik pertanyaan Anda sendiri untuk menjalankan Hybrid-RAG.</p>
+    </div>`;
 });
 
-document.querySelectorAll(".preset-btn").forEach(btn => {
+queryInput.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    e.preventDefault();
+    renderRag(queryInput.value);
+  }
+});
+
+document.querySelectorAll(".preset-item").forEach(btn => {
   btn.addEventListener("click", () => {
-    const q = btn.dataset.q;
-    document.getElementById("query-input").value = q;
-    renderRag(q);
+    queryInput.value = btn.dataset.q;
+    renderRag(btn.dataset.q);
   });
 });
 
-initDiagnostic();
-document.getElementById("btn-eval-diag").addEventListener("click", evalDiagnostic);
+// Diagnostic presets
+function applyDiagPreset(vals) {
+  DIAG_QUESTIONS.forEach((d, i) => { diagState[d.id] = vals[i]; });
+  renderDiagnosticForm();
+  renderDiagnosticOutput();
+}
+document.getElementById("preset-coop-new").addEventListener("click", () => applyDiagPreset([0, 1, 0, 0, 0, 0]));
+document.getElementById("preset-coop-mid").addEventListener("click", () => applyDiagPreset([1, 2, 1, 1, 0, 1]));
+document.getElementById("preset-coop-ready").addEventListener("click", () => applyDiagPreset([2, 2, 2, 2, 2, 2]));
+
+// Economics presets
+function applyEconPreset(coops, conv, adopt, opex) {
+  document.getElementById("sl-coops").value = coops;
+  document.getElementById("sl-conv").value = conv;
+  document.getElementById("sl-adopt").value = adopt;
+  document.getElementById("sl-opex").value = opex;
+  updateEcon();
+}
+document.getElementById("sc-pesimis").addEventListener("click", () => applyEconPreset(10, 14000000, 50, 1.25));
+document.getElementById("sc-moderat").addEventListener("click", () => applyEconPreset(10, 22000000, 75, 1.00));
+document.getElementById("sc-optimis").addEventListener("click", () => applyEconPreset(10, 32000000, 90, 0.95));
 
 ["sl-coops", "sl-conv", "sl-adopt", "sl-opex"].forEach(id => {
   document.getElementById(id).addEventListener("input", updateEcon);
 });
+
+document.getElementById("corpus-filter").addEventListener("input", (e) => {
+  renderCorpusAccordion(e.target.value);
+});
+
+// Boot defaults (pre-populate realistic initial state so the workbench feels alive immediately)
+renderDiagnosticForm();
+applyDiagPreset([1, 2, 1, 0, 0, 1]);
+renderBenchmarkSvg();
 updateEcon();
+renderCorpusAccordion();
+queryInput.value = "Kebun kopi saya cuma 1,5 hektare di Lampung, apakah wajib bikin peta poligon keliling atau cukup satu titik GPS saja?";
+renderRag(queryInput.value);
