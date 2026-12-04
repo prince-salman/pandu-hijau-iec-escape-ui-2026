@@ -87,27 +87,191 @@
   <!-- Sticky Navigation Tabs -->
   <nav class="nav-strip" aria-label="Modul Interaktif">
     <div class="container nav-inner">
-      <button class="nav-tab active" data-tab="rag" aria-selected="true">
-        <span class="tab-idx">01</span> Tanya-Jawab Tertambat Pasal
+      <button class="nav-tab active" data-tab="global" aria-selected="true">
+        <span class="tab-idx">01</span> Radar Kopi Dunia &amp; Quality-Match
+      </button>
+      <button class="nav-tab" data-tab="rag" aria-selected="false">
+        <span class="tab-idx">02</span> Tanya-Jawab Tertambat Pasal
       </button>
       <button class="nav-tab" data-tab="diagnostic" aria-selected="false">
-        <span class="tab-idx">02</span> Diagnostik &amp; Modul Mikro
+        <span class="tab-idx">03</span> Diagnostik &amp; Modul Mikro
       </button>
       <button class="nav-tab" data-tab="benchmark" aria-selected="false">
-        <span class="tab-idx">03</span> Uji Statistik &amp; Eksperimen
+        <span class="tab-idx">04</span> Uji Statistik &amp; Eksperimen
       </button>
       <button class="nav-tab" data-tab="market" aria-selected="false">
-        <span class="tab-idx">04</span> Penikmat Kopi &amp; Revenue B2B2G
+        <span class="tab-idx">05</span> Penikmat Kopi &amp; Revenue B2B2G
       </button>
       <button class="nav-tab" data-tab="corpus" aria-selected="false">
-        <span class="tab-idx">05</span> Penjelajah 18 Klausul EUDR
+        <span class="tab-idx">06</span> Penjelajah 18 Klausul EUDR
       </button>
     </div>
   </nav>
 
   <main class="container workspace">
-    <!-- TAB 1: HYBRID-RAG WORKBENCH -->
-    <section id="tab-rag" class="panel active" aria-labelledby="rag-heading">
+    <!-- TAB 1: GLOBAL COFFEE TRADE RADAR, DISTRIBUTION MAP, TOP-5 SUPPLIERS & QUALITY-MATCH AI -->
+    <section id="tab-global" class="panel active" aria-labelledby="global-heading">
+      <div class="section-head head-with-actions">
+        <div>
+          <h2 id="global-heading">Radar Konsumsi Kopi Dunia, Peta Distribusi &amp; AI Quality-Match</h2>
+          <p class="section-desc">
+            Memetakan kebutuhan pasar global (USDA FAS 2025/26-2026/27 &amp; Eurostat 2025), Top-5 negara pemasok beserta
+            harga acuan ICO, hingga pencocokan spesifikasi kualitas produk kopi Indonesia melawan kompetitor.
+          </p>
+        </div>
+        <div class="quick-fill-row" id="market-selector" aria-label="Pilih Negara atau Kawasan Tujuan">
+          <button type="button" class="btn btn-primary btn-sm" data-market="eu">Uni Eropa (EU-27)</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-market="us">Amerika Serikat</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-market="jp">Jepang</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-market="cn">Tiongkok</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-market="eg">Mesir &amp; MENA</button>
+        </div>
+      </div>
+
+      <!-- World Distribution Map + Global Trend & ICO Prices -->
+      <div class="workbench-grid mb-24" style="grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);">
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">Peta Distribusi Global &amp; Jalur Pasokan Kompetitor vs Indonesia</span>
+            <span class="mono-meta">Klik pasar tujuan di peta atau tombol atas</span>
+          </div>
+          <div class="pane-body">
+            <div id="world-map-wrap" class="chart-wrap"></div>
+            <div class="map-legend-row">
+              <span><i class="leg-dot leg-id"></i> Indonesia (Eksportir Surplus)</span>
+              <span><i class="leg-dot leg-target"></i> Pasar Tujuan Terpilih</span>
+              <span><i class="leg-dot leg-comp"></i> Pemasok Kompetitor Top-5</span>
+              <span><i class="leg-line"></i> Alur Ekspor Utama</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">Tren Konsumsi Global &amp; Indikator Harga ICO (2025/26)</span>
+            <span class="mono-meta">USDA FAS &middot; ICO I-CIP</span>
+          </div>
+          <div class="pane-body">
+            <div id="global-trend-svg" class="chart-wrap"></div>
+            <div class="trace-heading mt-16">Rentang Harga Indikator Kopi Global ICO (2025-2026)</div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kelompok Kopi (ICO)</th>
+                    <th class="num">US Cents / lb</th>
+                    <th class="num">Estimasi US$ / kg</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Colombian Milds (Arabika)</td><td class="num">330 - 383</td><td class="num">$7,28 - $8,44</td></tr>
+                  <tr><td>Other Milds (Arabika)</td><td class="num">310 - 366</td><td class="num">$6,83 - $8,07</td></tr>
+                  <tr><td>Brazilian Naturals</td><td class="num">269 - 366</td><td class="num">$5,93 - $8,07</td></tr>
+                  <tr class="row-featured"><td><strong>Robusta (Basis Utama RI)</strong></td><td class="num"><strong>143 - 184</strong></td><td class="num"><strong>$3,15 - $4,06</strong></td></tr>
+                  <tr><td>ICO Composite (I-CIP)</td><td class="num">230 - 290</td><td class="num">$5,07 - $6,39</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Trade Matchmaking: Left = Top-5 Suppliers & Stock/Price, Right = Quality-Match AI -->
+      <div class="workbench-grid mb-24">
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title" id="top5-pane-title">Top-5 Pemasok, Stok &amp; Harga Pasar Tujuan</span>
+            <span class="mono-meta" id="top5-pane-meta">Eurostat 2025 / USDA FAS</span>
+          </div>
+          <div id="top5-market-body" class="pane-body"></div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">AI Quality-Match: Kecocokan Produk Indonesia vs Kompetitor</span>
+            <span class="mono-meta" id="qmatch-score-pill">Skor Kecocokan</span>
+          </div>
+          <div class="pane-body">
+            <div class="group-label">Pilih Profil Kualitas Kopi Indonesia untuk Dicocokkan:</div>
+            <div class="btn-row" style="margin-top:0; margin-bottom:14px;" id="indo-product-selector">
+              <button type="button" class="btn btn-primary btn-sm" data-prod="gayo_spec">Arabika Gayo Specialty (Grade 1)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-prod="semendo_fine">Fine Robusta Semendo (Grade 1-2)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-prod="lintong_spec">Arabika Lintong (Grade 1)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-prod="rakyat_g4">Robusta Rakyat Asalan (Grade 4)</button>
+            </div>
+            <div id="qmatch-output"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Food Export Brainstorm Matrix (Why Export Surplus Commodities, Not Rice) -->
+      <div class="pane">
+        <div class="pane-header">
+          <span class="pane-title">Matriks Prioritas Pangan Ekspor Indonesia (Mengapa Bukan Beras, Melainkan Surplus Ekspor?)</span>
+          <span class="mono-meta">Kerangka 4-Langkah AI Trade-Match Lintas Komoditas</span>
+        </div>
+        <div class="pane-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Komoditas Pangan / Agro RI</th>
+                  <th>Posisi Neraca RI</th>
+                  <th>Kawasan Butuh Utama</th>
+                  <th>Pemasok Dominan Saat Ini</th>
+                  <th>Celah Kualitas &amp; Kecocokan RI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-featured">
+                  <td><strong>1. Kopi (Fokus Utama Pilot)</strong></td>
+                  <td>Surplus Ekspor (US$1,62 M; Top-4 Dunia)</td>
+                  <td>Uni Eropa (2,9 jt ton), AS, Jepang, Tiongkok, MENA</td>
+                  <td>Brasil (34% UE), Vietnam (20% UE), Uganda (9%), Kolombia (6%)</td>
+                  <td>87,9% lahan bebas deforestasi; celah utama di sortasi Grade 1-2 &amp; dokumen EUDR.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Kakao &amp; Olahan Kakao</strong></td>
+                  <td>Surplus Olahan (Butter/Powder/Paste)</td>
+                  <td>Uni Eropa, AS, India, Malaysia</td>
+                  <td>Pantai Gading, Ghana, Ekuador</td>
+                  <td>Wajib EUDR (Lampiran I); pasokan Afrika Barat terganggu iklim membuka ruang RI.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Rempah (Lada, Pala, Kayu Manis)</strong></td>
+                  <td>Surplus Ekspor Tradisional</td>
+                  <td>Uni Eropa, AS, Vietnam, India</td>
+                  <td>Vietnam (lada), India, Sri Lanka</td>
+                  <td>Kualitas aroma unggul; celah utama di standar aflatoksin/residu pestisida (MRL) UE-Jepang.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Udang &amp; Perikanan</strong></td>
+                  <td>Surplus Ekspor Perikanan</td>
+                  <td>AS, Jepang, Uni Eropa, Tiongkok</td>
+                  <td>Ekuador, India, Vietnam</td>
+                  <td>Celah pada ketertelusuran tambak, residu antibiotik, dan efisiensi biaya pakan.</td>
+                </tr>
+                <tr>
+                  <td><em>Beras (Dikecualikan)</em></td>
+                  <td><em>Net Importer / Ketahanan Domestik</em></td>
+                  <td><em>Prioritas konsumsi dalam negeri</em></td>
+                  <td><em>Thailand, Vietnam, India, Pakistan</em></td>
+                  <td><em>Tidak relevan untuk strategi ekspor; dipisahkan dari koridor ekspansi pasar global.</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="disclaimer-line">
+            <strong>Sumber Data Global:</strong> USDA Foreign Agricultural Service (<em>Coffee: World Markets and Trade</em>, 2025/26-2026/27),
+            Eurostat / European Coffee Federation (2025), International Coffee Organization (ICO, 2025-2026), dan BPS (2025).
+            Skor <em>AI Quality-Match</em> merupakan model pencocokan parameter mutu berbasis aturan (<em>Proof of Concept</em>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HYBRID-RAG WORKBENCH -->
+    <section id="tab-rag" class="panel" aria-labelledby="rag-heading">
       <div class="section-head">
         <div>
           <h2 id="rag-heading">Meja Uji Hybrid-RAG &amp; Gerbang Penolakan Selektif</h2>

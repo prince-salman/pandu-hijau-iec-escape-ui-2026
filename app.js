@@ -1179,3 +1179,543 @@ if (r1Btn) {
 }
 
 renderSupplierSvg();
+
+// ==============================================================================
+// TAB 1: GLOBAL COFFEE TRADE RADAR, WORLD DISTRIBUTION MAP & AI QUALITY-MATCH
+// Data Anchors: USDA FAS (2025/26-2026/27), Eurostat/ECF (2025), ICO (2025-2026)
+// ==============================================================================
+const GLOBAL_MARKETS = {
+  eu: {
+    name: "Uni Eropa (EU-27)",
+    meta: "Eurostat 2025 & USDA FAS 2025/26",
+    consumption_mbags: 42.0,
+    imports_mbags: 46.0,
+    import_value: "EUR 18,7 miliar (2,9 jt ton)",
+    est_stock_mbags: 11.4,
+    cif_range: "$3,60 - $7,80 / kg",
+    indo_share: "1,6% - 1,7% (~45,7 ribu ton)",
+    dominant_need: "Campuran Robusta bersih (espresso/industri) & Arabika Specialty bebas deforestasi EUDR",
+    req_species: ["Robusta", "Arabica"],
+    req_moisture_max: 12.5,
+    req_defect_max: 25,
+    req_cup_min: 80,
+    req_reg: "EUDR Wajib (30 Des 2026 / 30 Jun 2027) + GeoJSON",
+    target_price_max: 7.80,
+    mapX: 430, mapY: 96,
+    top5: [
+      { country: "Brasil", share: "34%", vol: "1.005 rb ton", species: "Arabika & Robusta", price: "$5,90-$7,20/kg", quality: "Grade 2 NY, pasokan masif, konsisten" },
+      { country: "Vietnam", share: "20%", vol: "587 rb ton", species: "Robusta", price: "$3,20-$3,95/kg", quality: "Grade 1-2 (<2% black/broken), rawan cuaca" },
+      { country: "Uganda", share: "9%", vol: "262 rb ton", species: "Robusta", price: "$3,30-$4,00/kg", quality: "Screen 15-18, ekspansi cepat ke Eropa" },
+      { country: "Kolombia", share: "6%", vol: "163 rb ton", species: "Arabika Washed", price: "$7,30-$8,40/kg", quality: "Excelso / Supremo, skor SCA 83-86" },
+      { country: "Honduras", share: "5%", vol: "137 rb ton", species: "Arabika SHG", price: "$6,80-$7,90/kg", quality: "High-grown washed, banyak sertifikasi" }
+    ],
+    opportunity: "Pangsa RI di UE baru ~1,7% padahal 87,9% lahan kopi RI bebas deforestasi. Naik 1% pangsa UE saja setara ~EUR 187 juta (>Rp3 triliun)."
+  },
+  us: {
+    name: "Amerika Serikat",
+    meta: "USDA FAS 2025/26 & ICO",
+    consumption_mbags: 25.0,
+    imports_mbags: 24.5,
+    import_value: "~US$ 8,9 miliar",
+    est_stock_mbags: 5.8,
+    cif_range: "$4,10 - $8,60 / kg",
+    indo_share: "~4,1% (Tujuan #1 kopi RI 2024)",
+    dominant_need: "Arabika Specialty Single-Origin (SCA >= 83) & basis Cold Brew / RTD",
+    req_species: ["Arabica"],
+    req_moisture_max: 12.0,
+    req_defect_max: 15,
+    req_cup_min: 83,
+    req_reg: "FDA FSMA & Traceability Specialty Buyer",
+    target_price_max: 8.60,
+    mapX: 175, mapY: 118,
+    top5: [
+      { country: "Brasil", share: "30%", vol: "440 rb ton", species: "Arabika Natural", price: "$5,95-$7,30/kg", quality: "Low-acid base untuk komersial & espresso" },
+      { country: "Kolombia", share: "19%", vol: "280 rb ton", species: "Arabika Washed", price: "$7,35-$8,50/kg", quality: "Clean cup konsisten, branding kuat" },
+      { country: "Vietnam", share: "10%", vol: "145 rb ton", species: "Robusta", price: "$3,25-$4,00/kg", quality: "Bahan kopi instan & RTD ekonomis" },
+      { country: "Honduras", share: "8%", vol: "118 rb ton", species: "Arabika SHG", price: "$6,80-$7,80/kg", quality: "Sertifikasi organik & Fairtrade luas" },
+      { country: "Guatemala", share: "7%", vol: "102 rb ton", species: "Arabika SHB", price: "$7,20-$8,40/kg", quality: "Specialty body & keasaman seimbang" }
+    ],
+    opportunity: "AS adalah pasar #1 ekspor kopi RI (18,8% ekspor RI 2024). Permintaan Arabika Gayo/Lintong/Toraja bertanda bebas deforestasi terus tumbuh di roastery independen."
+  },
+  jp: {
+    name: "Jepang",
+    meta: "USDA FAS 2025/26 & All Japan Coffee Assoc.",
+    consumption_mbags: 6.6,
+    imports_mbags: 6.8,
+    import_value: "~US$ 2,2 miliar",
+    est_stock_mbags: 2.3,
+    cif_range: "$4,00 - $8,80 / kg",
+    indo_share: "~7,5% (Pemasok Top-4 di Jepang)",
+    dominant_need: "Arabika Specialty Clean-Cup (Mandheling/Toraja/Gayo) & Robusta super-bersih untuk kopi kaleng RTD",
+    req_species: ["Arabica", "Robusta"],
+    req_moisture_max: 12.0,
+    req_defect_max: 11,
+    req_cup_min: 83,
+    req_reg: "Batas MRL Residu Pestisida Ketat & Zero-Defect Sortasi",
+    target_price_max: 8.80,
+    mapX: 676, mapY: 122,
+    top5: [
+      { country: "Brasil", share: "31%", vol: "126 rb ton", species: "Arabika Natural", price: "$6,00-$7,40/kg", quality: "Konsistensi rasa tinggi untuk blend" },
+      { country: "Vietnam", share: "25%", vol: "102 rb ton", species: "Robusta", price: "$3,30-$4,05/kg", quality: "Grade 1 bersih untuk kopi kaleng RTD" },
+      { country: "Kolombia", share: "13%", vol: "53 rb ton", species: "Arabika Washed", price: "$7,40-$8,60/kg", quality: "Standar Emerald Mountain & Excelso" },
+      { country: "Indonesia", share: "7,5%", vol: "31 rb ton", species: "Arabika & Robusta", price: "$4,20-$8,20/kg", quality: "Mandheling/Toraja diminati; ketat cek MRL" },
+      { country: "Ethiopia", share: "5%", vol: "20 rb ton", species: "Arabika Floral", price: "$7,50-$8,90/kg", quality: "Segmen specialty pour-over premium" }
+    ],
+    opportunity: "Jepang sangat menghargai cerita asal kebun & ketertelusuran QR. Mengunci sortasi Grade 1 (<11 cacat) dan kepatuhan MRL membuka premi harga tertinggi di Asia."
+  },
+  cn: {
+    name: "Tiongkok",
+    meta: "USDA FAS 2025/26 (Pasar Tumbuh Tercepat)",
+    consumption_mbags: 6.4,
+    imports_mbags: 5.5,
+    import_value: "~US$ 1,5 miliar (tumbuh 2 digit)",
+    est_stock_mbags: 1.4,
+    cif_range: "$3,40 - $7,50 / kg",
+    indo_share: "~5,0% (Peluang substitusi besar)",
+    dominant_need: "Pasokan massal espresso blend (jaringan kedai kopi modern) + single-origin Asia Tenggara",
+    req_species: ["Robusta", "Arabica"],
+    req_moisture_max: 12.5,
+    req_defect_max: 25,
+    req_cup_min: 80,
+    req_reg: "Registrasi Fasilitas Ekspor GACC (Decree 248)",
+    target_price_max: 7.50,
+    mapX: 608, mapY: 132,
+    top5: [
+      { country: "Brasil", share: "38%", vol: "125 rb ton", species: "Arabika & Robusta", price: "$5,80-$7,00/kg", quality: "Kontrak volume raksasa dengan jaringan kedai" },
+      { country: "Kolombia", share: "14%", vol: "46 rb ton", species: "Arabika Washed", price: "$7,20-$8,10/kg", quality: "Segmen kafe tier-1 Shanghai & Beijing" },
+      { country: "Vietnam", share: "13%", vol: "43 rb ton", species: "Robusta", price: "$3,15-$3,90/kg", quality: "Basis kopi susu & instan cepat saji" },
+      { country: "Ethiopia", share: "10%", vol: "33 rb ton", species: "Arabika Specialty", price: "$7,10-$8,40/kg", quality: "Tren specialty & cold brew anak muda" },
+      { country: "Indonesia / MY", share: "6%", vol: "20 rb ton", species: "Robusta & Arabika", price: "$3,50-$7,20/kg", quality: "Keunggulan jarak logistik dekat (ASEAN-China)" }
+    ],
+    opportunity: "Keunggulan jarak pelayaran Indonesia-Tiongkok lebih singkat dan murah dibanding Brasil/Kolombia, sangat kompetitif untuk Fine Robusta & Arabika Gayo."
+  },
+  eg: {
+    name: "Mesir & Kawasan MENA",
+    meta: "BPS 2025 & USDA FAS",
+    consumption_mbags: 3.8,
+    imports_mbags: 3.9,
+    import_value: "~US$ 920 juta",
+    est_stock_mbags: 0.9,
+    cif_range: "$3,10 - $4,40 / kg",
+    indo_share: "Pemasok Dominan (~40%+ pasar Mesir)",
+    dominant_need: "Robusta body tebal, aroma kuat, kadar air stabil untuk kopi tradisional Turki/Arab",
+    req_species: ["Robusta"],
+    req_moisture_max: 12.5,
+    req_defect_max: 45,
+    req_cup_min: 76,
+    req_reg: "Sertifikat Fitosanitari & Standar Kadar Air/Cacat SNI",
+    target_price_max: 4.40,
+    mapX: 465, mapY: 155,
+    top5: [
+      { country: "Indonesia", share: "42%", vol: "48 rb ton", species: "Robusta (Lampung/Sumsel)", price: "$3,20-$3,85/kg", quality: "Profil rasa disukai pasar tradisional Mesir" },
+      { country: "Vietnam", share: "24%", vol: "27 rb ton", species: "Robusta", price: "$3,15-$3,80/kg", quality: "Pesaing harga langsung pada Grade 2" },
+      { country: "Brasil", share: "12%", vol: "14 rb ton", species: "Conilon / Natural", price: "$4,10-$5,20/kg", quality: "Campuran untuk segmen kafe modern Kairo" },
+      { country: "India", share: "9%", vol: "10 rb ton", species: "Robusta Cherry", price: "$3,40-$4,10/kg", quality: "Alternatif musiman saat panen RI turun" },
+      { country: "Uganda", share: "6%", vol: "7 rb ton", species: "Robusta", price: "$3,25-$3,95/kg", quality: "Akses cepat melalui koridor Afrika Timur" }
+    ],
+    opportunity: "Indonesia sudah memimpin di Mesir, namun perlu menjaga sortasi Grade 2-3 dan ketahanan pasokan agar tidak tergerus Robusta Vietnam dan Uganda."
+  }
+};
+
+const INDO_PRODUCTS = {
+  gayo_spec: {
+    name: "Arabika Gayo Specialty (Aceh)",
+    species: "Arabica",
+    grade: "Grade 1 (SNI / SCA)",
+    moisture: 11.8,
+    defects: 6,
+    cup_score: 85.0,
+    fob_usd: 6.90,
+    eudr_ready: true,
+    note: "Agroforestri dataran tinggi (>1.350 mdpl), 87,9% zona kopi RI bebas deforestasi."
+  },
+  semendo_fine: {
+    name: "Fine Robusta Semendo (Sumsel)",
+    species: "Robusta",
+    grade: "Grade 1-2 (Petik Merah)",
+    moisture: 12.1,
+    defects: 14,
+    cup_score: 82.0,
+    fob_usd: 3.75,
+    eudr_ready: true,
+    note: "Body tebal, crema tinggi, kompetitif langsung melawan Robusta Vietnam di UE & Tiongkok."
+  },
+  lintong_spec: {
+    name: "Arabika Lintong / Mandheling (Sumut)",
+    species: "Arabica",
+    grade: "Grade 1 (Double Pick)",
+    moisture: 11.9,
+    defects: 8,
+    cup_score: 84.5,
+    fob_usd: 7.15,
+    eudr_ready: true,
+    note: "Sangat dikenal di pasar Jepang & AS; produktivitas Sumut tertinggi di Indonesia (914,7 kg/ha)."
+  },
+  rakyat_g4: {
+    name: "Robusta Rakyat Asalan (Grade 4)",
+    species: "Robusta",
+    grade: "Grade 4 (Belum Sortasi)",
+    moisture: 14.2,
+    defects: 68,
+    cup_score: 73.5,
+    fob_usd: 2.95,
+    eudr_ready: false,
+    note: "Kondisi tipikal petani sebelum pendampingan: kadar air >13%, cacat tinggi, tanpa peta GPS."
+  }
+};
+
+let activeMarketKey = "eu";
+let activeIndoProdKey = "semendo_fine";
+
+function renderWorldDistributionMap() {
+  const wrap = document.getElementById("world-map-wrap");
+  if (!wrap) return;
+  const m = GLOBAL_MARKETS[activeMarketKey];
+  const idX = 626, idY = 228;
+
+  // Stylized clean cartographic continent silhouettes (light monochrome #eef0f3)
+  const continents = `
+    <path d="M55,65 L145,52 L225,68 L238,118 L195,152 L145,158 L112,126 L75,112 Z" fill="#eef0f3" stroke="#d1d5db" stroke-width="0.9"/>
+    <path d="M195,168 L242,175 L268,220 L246,292 L212,302 L196,245 L182,202 Z" fill="#eef0f3" stroke="#d1d5db" stroke-width="0.9"/>
+    <path d="M368,62 L462,56 L485,105 L446,126 L384,122 L365,92 Z" fill="#eef0f3" stroke="#d1d5db" stroke-width="0.9"/>
+    <path d="M376,136 L468,138 L502,194 L478,274 L432,282 L396,216 L368,176 Z" fill="#eef0f3" stroke="#d1d5db" stroke-width="0.9"/>
+    <path d="M482,66 L645,62 L695,118 L660,175 L590,192 L525,180 L488,132 Z" fill="#eef0f3" stroke="#d1d5db" stroke-width="0.9"/>
+    <path d="M590,218 L658,224 L676,238 L610,236 Z" fill="#1e3a5f" fill-opacity="0.18" stroke="#1e3a5f" stroke-width="1"/>
+    <path d="M622,256 L706,254 L718,302 L646,306 L618,284 Z" fill="#eef0f3" stroke="#d1d5db" stroke-width="0.9"/>
+  `;
+
+  // Competitor hub markers
+  const comps = [
+    { label: "Brasil", x: 244, y: 235 },
+    { label: "Kolombia", x: 204, y: 185 },
+    { label: "Vietnam", x: 604, y: 182 },
+    { label: "Uganda", x: 468, y: 214 }
+  ];
+
+  // Curved arc from Indonesia to selected market
+  const midX = (idX + m.mapX) / 2;
+  const midY = Math.min(idY, m.mapY) - 42;
+  const activeArc = `<path d="M${idX},${idY} Q${midX},${midY} ${m.mapX},${m.mapY}" fill="none" stroke="#1e3a5f" stroke-width="2.2" stroke-dasharray="5,3" />`;
+
+  // Secondary faded arcs to other markets
+  let otherArcs = "";
+  Object.entries(GLOBAL_MARKETS).forEach(([k, mk]) => {
+    if (k === activeMarketKey) return;
+    const mx = (idX + mk.mapX) / 2;
+    const my = Math.min(idY, mk.mapY) - 26;
+    otherArcs += `<path d="M${idX},${idY} Q${mx},${my} ${mk.mapX},${mk.mapY}" fill="none" stroke="#cbd5e1" stroke-width="1" />`;
+  });
+
+  // Market clickable nodes
+  let marketNodes = "";
+  Object.entries(GLOBAL_MARKETS).forEach(([k, mk]) => {
+    const isSel = k === activeMarketKey;
+    marketNodes += `
+      <g class="map-node" data-map-market="${k}">
+        <circle cx="${mk.mapX}" cy="${mk.mapY}" r="${isSel ? 7 : 5}" fill="${isSel ? "#111827" : "#ffffff"}" stroke="#1e3a5f" stroke-width="${isSel ? 2.5 : 1.5}" />
+        <text x="${mk.mapX}" y="${mk.mapY - 11}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="${isSel ? 11 : 9.8}" font-weight="${isSel ? 700 : 500}" fill="${isSel ? "#111827" : "#4b5563"}">${mk.name.split(" (")[0]}</text>
+      </g>
+    `;
+  });
+
+  const compNodes = comps.map(c => `
+    <g>
+      <circle cx="${c.x}" cy="${c.y}" r="3.8" fill="#ffffff" stroke="#6b7280" stroke-width="1.3" />
+      <text x="${c.x}" y="${c.y + 13}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#6b7280">${c.label}</text>
+    </g>
+  `).join("");
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 760 330" width="100%" style="display:block;background:#fbfcfd;border:1px solid #e5e7eb;" role="img" aria-label="Peta Distribusi Kopi Dunia">
+      ${continents}
+      ${otherArcs}
+      ${activeArc}
+      ${compNodes}
+      ${marketNodes}
+      <g>
+        <circle cx="${idX}" cy="${idY}" r="7.5" fill="#1e3a5f" stroke="#ffffff" stroke-width="2" />
+        <text x="${idX + 4}" y="${idY + 18}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1e3a5f">INDONESIA (RI)</text>
+      </g>
+      <text x="14" y="318" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6b7280">Fokus Jalur: Indonesia -&gt; ${m.name} | Konsumsi: ${String(m.consumption_mbags).replace(".", ",")} jt karung/thn | Pangsa RI: ${m.indo_share}</text>
+    </svg>
+  `;
+
+  wrap.querySelectorAll("[data-map-market]").forEach(el => {
+    el.addEventListener("click", () => selectGlobalMarket(el.dataset.mapMarket));
+  });
+}
+
+function renderGlobalTrendSvg() {
+  const wrap = document.getElementById("global-trend-svg");
+  if (!wrap) return;
+  // Global coffee consumption trend (million 60-kg bags, USDA FAS)
+  const pts = [
+    { y: "21/22", v: 169.5 },
+    { y: "22/23", v: 170.8 },
+    { y: "23/24", v: 171.6 },
+    { y: "24/25", v: 172.8 },
+    { y: "25/26", v: 173.9 },
+    { y: "26/27*", v: 179.7 }
+  ];
+  const W = 440, H = 148, pL = 38, pR = 16, pT = 22, pB = 28;
+  const cw = W - pL - pR, ch = H - pT - pB;
+  const minV = 166, maxV = 183;
+
+  let grid = "";
+  [168, 172, 176, 180].forEach(v => {
+    const y = pT + ch - ((v - minV) / (maxV - minV)) * ch;
+    grid += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="2,2" />`;
+    grid += `<text x="${pL - 6}" y="${y + 3}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6b7280">${v}</text>`;
+  });
+
+  const coords = pts.map((d, i) => {
+    const x = pL + (i / (pts.length - 1)) * cw;
+    const y = pT + ch - ((d.v - minV) / (maxV - minV)) * ch;
+    return { ...d, x, y };
+  });
+  const poly = coords.map(c => `${c.x},${c.y}`).join(" ");
+  const dots = coords.map(c => `
+    <rect x="${c.x - 3}" y="${c.y - 3}" width="6" height="6" fill="#1e3a5f" />
+    <text x="${c.x}" y="${c.y - 8}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#111827">${String(c.v).replace(".", ",")}</text>
+    <text x="${c.x}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#6b7280">${c.y}</text>
+  `).join("");
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;" role="img" aria-label="Tren Konsumsi Kopi Dunia USDA FAS">
+      ${grid}
+      <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="#1f2937" stroke-width="1" />
+      <polyline points="${poly}" fill="none" stroke="#1e3a5f" stroke-width="1.8" />
+      ${dots}
+      <text x="${pL}" y="11" font-family="IBM Plex Sans, sans-serif" font-size="9.8" fill="#374151">Konsumsi Kopi Global (juta karung 60 kg) · *Proyeksi USDA FAS (Stok Akhir 26,3 jt)</text>
+    </svg>
+  `;
+}
+
+function renderTop5MarketPanel() {
+  const m = GLOBAL_MARKETS[activeMarketKey];
+  document.getElementById("top5-pane-title").textContent = `Top-5 Pemasok, Stok & Harga: ${m.name}`;
+  document.getElementById("top5-pane-meta").textContent = m.meta;
+
+  const rowsHtml = m.top5.map((s, idx) => `
+    <tr>
+      <td class="mono">#${idx + 1}</td>
+      <td><strong>${s.country}</strong><br/><span style="font-size:11px;color:#6b7280;">${s.species}</span></td>
+      <td class="num"><strong>${s.share}</strong><br/><span style="font-size:10.5px;color:#6b7280;">${s.vol}</span></td>
+      <td class="num">${s.price}</td>
+      <td style="font-size:11.5px;">${s.quality}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("top5-market-body").innerHTML = `
+    <div class="summary-row">
+      <div class="summary-cell"><div class="summary-label">Konsumsi / Thn</div><div class="summary-val val-sm">${String(m.consumption_mbags).replace(".", ",")} jt krg</div></div>
+      <div class="summary-cell"><div class="summary-label">Est. Stok Akhir</div><div class="summary-val val-sm">${String(m.est_stock_mbags).replace(".", ",")} jt krg</div></div>
+      <div class="summary-cell"><div class="summary-label">Harga Masuk CIF</div><div class="summary-val val-sm">${m.cif_range}</div></div>
+    </div>
+    <div class="dcf-log" style="margin-top:0;margin-bottom:14px;">
+      <div class="dcf-row"><span>Nilai / Volume Impor</span><strong>${m.import_value} (${String(m.imports_mbags).replace(".", ",")} jt karung)</strong></div>
+      <div class="dcf-row"><span>Posisi Ekspor RI Saat Ini</span><strong>${m.indo_share}</strong></div>
+      <div class="dcf-row"><span>Kebutuhan Mutu Utama</span><strong>${m.dominant_need}</strong></div>
+    </div>
+    <div class="trace-heading">Top-5 Negara Pemasok Saat Ini &amp; Profil Kualitas Kompetitor</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Pemasok &amp; Jenis</th>
+            <th class="num">Pangsa</th>
+            <th class="num">Harga Ref.</th>
+            <th>Profil Kualitas Kompetitor</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+    <div class="action-callout mt-12">
+      <strong>Celah Peluang Ekspor RI:</strong> ${m.opportunity}
+    </div>
+  `;
+}
+
+function renderQualityMatchPanel() {
+  const m = GLOBAL_MARKETS[activeMarketKey];
+  const p = INDO_PRODUCTS[activeIndoProdKey];
+
+  const checks = [
+    {
+      label: "1. Kesesuaian Spesies Kopi",
+      target: m.req_species.join(" / "),
+      indo: p.species,
+      pass: m.req_species.includes(p.species),
+      weight: 20,
+      gap: `Pasar ${m.name} memprioritaskan ${m.req_species.join("/")}; sesuaikan pemilihan varietas ekspor.`
+    },
+    {
+      label: "2. Kadar Air Maksimum",
+      target: `<= ${String(m.req_moisture_max).replace(".", ",")}%`,
+      indo: `${String(p.moisture).replace(".", ",")}%`,
+      pass: p.moisture <= m.req_moisture_max,
+      weight: 15,
+      gap: `Kadar air ${String(p.moisture).replace(".", ",")}% terlalu tinggi (rawan jamur/okhratoksin); wajib pengeringan terkontrol <= ${String(m.req_moisture_max).replace(".", ",")}%.`
+    },
+    {
+      label: "3. Batas Cacat Biji (per 300 g)",
+      target: `<= ${m.req_defect_max} cacat`,
+      indo: `${p.defects} cacat (${p.grade})`,
+      pass: p.defects <= m.req_defect_max,
+      weight: 20,
+      gap: `Jumlah cacat (${p.defects}) melampaui batas pasar (<= ${m.req_defect_max}); perlu sortasi petik merah & ayakan Grade 1-2.`
+    },
+    {
+      label: "4. Skor Cupping (SCA / Fine)",
+      target: `>= ${m.req_cup_min}`,
+      indo: `${String(p.cup_score).replace(".", ",")}`,
+      pass: p.cup_score >= m.req_cup_min,
+      weight: 15,
+      gap: `Skor cita rasa (${String(p.cup_score).replace(".", ",")}) di bawah ambang (${m.req_cup_min}); tingkatkan fermentasi & pascapanen bersih.`
+    },
+    {
+      label: "5. Kepatuhan Regulasi & Traceability",
+      target: m.req_reg,
+      indo: p.eudr_ready ? "Siap GeoJSON + Bebas Deforestasi" : "Belum Ada Peta GPS / DDS",
+      pass: p.eudr_ready,
+      weight: 15,
+      gap: `Belum memiliki paket geolokasi & dokumen uji tuntas (${m.req_reg}); jalankan modul mikro PANDU-HIJAU.`
+    },
+    {
+      label: "6. Daya Saing Harga FOB RI",
+      target: `<= $${m.target_price_max.toFixed(2).replace(".", ",")}/kg`,
+      indo: `$${p.fob_usd.toFixed(2).replace(".", ",")}/kg`,
+      pass: p.fob_usd <= m.target_price_max,
+      weight: 15,
+      gap: `Harga FOB ($${p.fob_usd.toFixed(2).replace(".", ",")}/kg) di atas rentang pasar utama; perlu diferensiasi specialty.`
+    }
+  ];
+
+  let score = 0;
+  const gaps = [];
+  checks.forEach(c => {
+    if (c.pass) score += c.weight;
+    else gaps.push(c.gap);
+  });
+
+  document.getElementById("qmatch-score-pill").textContent = `Quality-Fit: ${score}%`;
+
+  let verdict = "COCOK LANGSUNG MASUK PASAR (EXPORT-READY)";
+  let vCls = "verdict-ok";
+  if (score < 60) {
+    verdict = "BELUM COCOK: WAJIB UPGRADE MUTU & DOKUMEN";
+    vCls = "verdict-abstain";
+  } else if (score < 90) {
+    verdict = "COCOK DENGAN PENUTUPAN CELAH TERARAH";
+    vCls = "verdict-abstain";
+  }
+
+  const rowsHtml = checks.map(c => `
+    <tr>
+      <td>${c.label}</td>
+      <td class="mono" style="font-size:11px;">${c.target}</td>
+      <td class="mono" style="font-size:11px;">${c.indo}</td>
+      <td><span class="status-chip ${c.pass ? "chip-pass" : "chip-gap"}">${c.pass ? "COCOK" : "CELAH"}</span></td>
+    </tr>
+  `).join("");
+
+  const gapHtml = gaps.length
+    ? `<div class="action-callout mt-12"><strong>Rekomendasi Penutupan Celah oleh PANDU-HIJAU:</strong><ul class="gap-list">${gaps.map(g => `<li>${g}</li>`).join("")}</ul></div>`
+    : `<div class="action-callout mt-12"><strong>Siap Ekspor &amp; Paspor QR:</strong> Spesifikasi ${p.name} memenuhi seluruh 6 parameter pasar ${m.name} dan kompetitif terhadap pemasok utama saat ini.</div>`;
+
+  document.getElementById("qmatch-output").innerHTML = `
+    <div class="verdict-banner ${vCls}">
+      <div class="verdict-head">
+        <span>${verdict}</span>
+        <span>Skor Kecocokan: ${score}/100</span>
+      </div>
+    </div>
+    <div class="meter-block" style="margin-bottom:12px;">
+      <div class="meter-labels">
+        <span><strong>${p.name}</strong> &rarr; <strong>${m.name}</strong></span>
+        <span>${score}% Sesuai</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill ${score < 60 ? "is-abstain" : ""}" style="width:${score}%"></div>
+        <div class="meter-tau-line" style="left:80%" title="Ambang Siap Ekspor 80%"></div>
+      </div>
+      <div class="meter-tau-caption">
+        <span>0%</span>
+        <span>Ambang Siap Ekspor (80%)</span>
+        <span>100%</span>
+      </div>
+    </div>
+    <div class="table-wrap qmatch-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Parameter Kualitas</th>
+            <th>Standar Pasar Tujuan</th>
+            <th>Produk RI</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+    ${gapHtml}
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary btn-sm" id="jump-to-rag">Cek Aturan Pasal di Hybrid-RAG &rarr;</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="jump-to-diag">Buka Modul Mikro Koperasi &rarr;</button>
+    </div>
+  `;
+
+  document.getElementById("jump-to-rag").addEventListener("click", () => {
+    document.querySelector('.nav-tab[data-tab="rag"]').click();
+  });
+  document.getElementById("jump-to-diag").addEventListener("click", () => {
+    document.querySelector('.nav-tab[data-tab="diagnostic"]').click();
+  });
+}
+
+function selectGlobalMarket(key) {
+  activeMarketKey = key;
+  const sel = document.getElementById("market-selector");
+  if (sel) {
+    sel.querySelectorAll("button").forEach(b => {
+      const active = b.dataset.market === key;
+      b.classList.toggle("btn-primary", active);
+      b.classList.toggle("btn-ghost", !active);
+    });
+  }
+  renderWorldDistributionMap();
+  renderTop5MarketPanel();
+  renderQualityMatchPanel();
+}
+
+function selectIndoProduct(key) {
+  activeIndoProdKey = key;
+  const sel = document.getElementById("indo-product-selector");
+  if (sel) {
+    sel.querySelectorAll("button").forEach(b => {
+      const active = b.dataset.prod === key;
+      b.classList.toggle("btn-primary", active);
+      b.classList.toggle("btn-ghost", !active);
+    });
+  }
+  renderQualityMatchPanel();
+}
+
+const mSel = document.getElementById("market-selector");
+if (mSel) {
+  mSel.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => selectGlobalMarket(b.dataset.market));
+  });
+}
+const pSel = document.getElementById("indo-product-selector");
+if (pSel) {
+  pSel.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => selectIndoProduct(b.dataset.prod));
+  });
+}
+
+renderGlobalTrendSvg();
+selectGlobalMarket("eu");
+selectIndoProduct("semendo_fine");
