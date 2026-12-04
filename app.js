@@ -926,3 +926,256 @@ updateEcon();
 renderCorpusAccordion();
 queryInput.value = "Kebun kopi saya cuma 1,5 hektare di Lampung, apakah wajib bikin peta poligon keliling atau cukup satu titik GPS saja?";
 renderRag(queryInput.value);
+
+// ==============================================================================
+// SUPPLIER PARETO SVG CHART, FARM-TO-CUP QR PASSPORT & B2B2G REVENUE SIMULATOR
+// ==============================================================================
+function renderSupplierSvg() {
+  const target = document.getElementById("svg-supplier-chart");
+  if (!target) return;
+  const provs = [
+    { n: "Sumsel", v: 216.51, c: 26.81 },
+    { n: "Lampung", v: 121.78, c: 41.89 },
+    { n: "Sumut", v: 90.61, c: 53.11 },
+    { n: "Aceh", v: 74.14, c: 62.29 },
+    { n: "Bengkulu", v: 58.63, c: 69.55 },
+    { n: "Jatim", v: 49.18, c: 75.64 }
+  ];
+  const W = 740, H = 215, padL = 46, padR = 46, padT = 24, padB = 38;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const step = cw / provs.length, bw = 42;
+
+  let grid = "";
+  [0, 50, 100, 150, 200, 250].forEach(v => {
+    const y = padT + ch - (v / 250) * ch;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="2,2" />`;
+    grid += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6b7280">${v}</text>`;
+  });
+
+  let bars = "";
+  const pts = [];
+  provs.forEach((p, i) => {
+    const cx = padL + i * step + step / 2;
+    const h = (p.v / 250) * ch;
+    bars += `<rect x="${cx - bw / 2}" y="${padT + ch - h}" width="${bw}" height="${h}" fill="#d1d5db" stroke="#1f2937" stroke-width="1" />`;
+    bars += `<text x="${cx}" y="${padT + ch - h - 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#111827">${String(p.v).replace(".", ",")}</text>`;
+    bars += `<text x="${cx}" y="${H - 16}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#111827">${p.n}</text>`;
+    const py = padT + ch - (p.c / 100) * ch;
+    pts.push([cx, py, p.c]);
+  });
+
+  const poly = pts.map(([x, y]) => `${x},${y}`).join(" ");
+  const dots = pts.map(([x, y, c], idx) => `
+    <rect x="${x - 3.5}" y="${y - 3.5}" width="7" height="7" fill="#1e3a5f" />
+    ${idx === pts.length - 1 ? `<text x="${x}" y="${y - 9}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1e3a5f">${String(c).replace(".", ",")}%</text>` : ""}
+  `).join("");
+
+  target.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin:0 auto;" role="img" aria-label="Pareto 6 Provinsi Pemasok Kopi BPS">
+      ${grid}
+      <line x1="${padL}" y1="${padT + ch}" x2="${W - padR}" y2="${padT + ch}" stroke="#1f2937" stroke-width="1" />
+      ${bars}
+      <polyline points="${poly}" fill="none" stroke="#1e3a5f" stroke-width="1.8" />
+      ${dots}
+      <text x="${padL}" y="12" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#374151">Batang: Produksi (ribu ton) · Garis: Pangsa Kumulatif Nasional (%) | Sumber: BPS (2025)</text>
+    </svg>
+  `;
+}
+
+const COFFEE_ORIGINS = {
+  gayo: {
+    name: "Arabika Gayo Highland",
+    region: "Aceh Tengah, Aceh (9,18% pasokan nasional)",
+    coop: "Koperasi Petani Kopi Gayo Lestari (Simulasi Pilot)",
+    coord: "4.621840 N, 96.842110 E (WGS 84 · Teragregasi)",
+    cutoff: "LOLOS · Kebun agroforestri sejak 2014 (< 31 Des 2020)",
+    elevation: "1.350 - 1.550 mdpl · Pohon penaung lamtoro & alpukat",
+    cupping: "Herbal segar, cokelat hitam, keasaman jeruk bersih, body medium-tinggi (SCA target >= 84).",
+    dds: "DDS-SIM-ID-2026-GY01",
+    lot: "18,4 ton green bean · HS 0901.11",
+    seed: 101
+  },
+  semendo: {
+    name: "Fine Robusta Semendo",
+    region: "Muara Enim, Sumatera Selatan (26,81% pasokan nasional)",
+    coop: "Koperasi Kopi Rakyat Bukit Barisan (Simulasi Pilot)",
+    coord: "-4.184220 S, 103.612940 E (WGS 84 · Teragregasi)",
+    cutoff: "LOLOS · Perkebunan rakyat eksisting sejak 2011 (< 31 Des 2020)",
+    elevation: "1.100 - 1.300 mdpl · Agroforestri kopi petik merah",
+    cupping: "Karamel, kacang panggang, manis gula aren, aftertaste kakao bersih untuk espresso specialty.",
+    dds: "DDS-SIM-ID-2026-SM04",
+    lot: "24,0 ton green bean · HS 0901.11",
+    seed: 207
+  },
+  tanggamus: {
+    name: "Fine Robusta Tanggamus",
+    region: "Tanggamus, Lampung (15,08% pasokan nasional)",
+    coop: "Koperasi Tani Mulya Ulubelu (Simulasi Pilot)",
+    coord: "-5.324910 S, 104.581020 E (WGS 84 · Teragregasi)",
+    cutoff: "LOLOS · Kebun rakyat terverifikasi sejak 2015 (< 31 Des 2020)",
+    elevation: "850 - 1.050 mdpl · Tumpangsari lada & dadap penaung",
+    cupping: "Dark chocolate, rempah hangat, rendah astringensi, cocok untuk blend espresso Eropa.",
+    dds: "DDS-SIM-ID-2026-TG09",
+    lot: "21,5 ton green bean · HS 0901.11",
+    seed: 313
+  },
+  lintong: {
+    name: "Arabika Lintong Nihuta",
+    region: "Humbang Hasundutan, Sumatera Utara (11,22% pasokan nasional)",
+    coop: "Koperasi Kopi Toba Hijau (Simulasi Pilot)",
+    coord: "2.275410 N, 98.854320 E (WGS 84 · Teragregasi)",
+    cutoff: "LOLOS · Kebun rakyat turun-temurun sejak 2009 (< 31 Des 2020)",
+    elevation: "1.300 - 1.450 mdpl · Giling basah & agroforestri dataran tinggi",
+    cupping: "Rempah cedar, manis buah tropis, body tebal khas Sumatra untuk pour-over & filter.",
+    dds: "DDS-SIM-ID-2026-LT02",
+    lot: "16,2 ton green bean · HS 0901.11",
+    seed: 419
+  }
+};
+
+function makeDeterministicQrSvg(seed, label) {
+  const n = 15;
+  const cell = 5;
+  let rects = "";
+  const isFinder = (r, c) =>
+    (r < 5 && c < 5) || (r < 5 && c >= n - 5) || (r >= n - 5 && c < 5);
+
+  let s = seed;
+  const rand = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      let on = false;
+      if (isFinder(r, c)) {
+        const lr = r >= n - 5 ? r - (n - 5) : r;
+        const lc = c >= n - 5 ? c - (n - 5) : c;
+        on = (lr === 0 || lr === 4 || lc === 0 || lc === 4) || (lr === 2 && lc === 2);
+      } else {
+        on = rand() > 0.48;
+      }
+      if (on) rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#111827" />`;
+    }
+  }
+  return `
+    <div class="qr-frame">
+      <svg viewBox="0 0 ${n * cell} ${n * cell}" width="78" height="78" role="img" aria-label="Simulasi Kode QR ${label}">${rects}</svg>
+      <div class="qr-caption">${label}</div>
+    </div>
+  `;
+}
+
+function renderPassport(key) {
+  const wrap = document.getElementById("passport-preview");
+  if (!wrap) return;
+  const o = COFFEE_ORIGINS[key];
+  wrap.innerHTML = `
+    <div class="passport-sheet">
+      <div class="passport-top">
+        <div>
+          <div class="mono-tag">FARM-TO-CUP GREEN PASSPORT (SIMULASI)</div>
+          <div class="passport-origin">${o.name}</div>
+          <div class="passport-sub">${o.region}</div>
+        </div>
+        ${makeDeterministicQrSvg(o.seed, o.dds)}
+      </div>
+      <div class="passport-meta">
+        <div><div class="pm-k">Status EUDR Cut-Off</div><div class="pm-v" style="color:#166534;">${o.cutoff}</div></div>
+        <div><div class="pm-k">Geolokasi Kebun (Pasal 9)</div><div class="pm-v mono" style="font-size:11.5px;">${o.coord}</div></div>
+        <div><div class="pm-k">Koperasi Pemasok</div><div class="pm-v">${o.coop}</div></div>
+        <div><div class="pm-k">Volume Lot &amp; Kode HS</div><div class="pm-v mono" style="font-size:11.5px;">${o.lot}</div></div>
+      </div>
+      <div class="passport-cup">
+        <div><strong>Ekosistem Agroforestri:</strong> ${o.elevation}</div>
+        <div style="margin-top:6px;"><strong>Catatan bagi Penikmat Kopi (Cupping Profile):</strong> ${o.cupping}</div>
+        <div style="margin-top:8px;font-size:11.5px;color:#6b7280;">
+          Transparansi paspor QR membantu penikmat kopi memverifikasi kopi bebas deforestasi sekaligus mendukung
+          kesediaan membayar premi keberlanjutan (Rifai et al., 2026; Collart et al., 2025).
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateRevenueSim() {
+  const out = document.getElementById("rev-output");
+  if (!out) return;
+  const b2b = parseInt(document.getElementById("sl-b2b").value, 10);
+  const b2g = parseInt(document.getElementById("sl-b2g").value, 10);
+  const qr = parseInt(document.getElementById("sl-qr").value, 10);
+  const prem = parseInt(document.getElementById("sl-prem").value, 10);
+
+  document.getElementById("val-b2b").textContent = `${b2b} mitra`;
+  document.getElementById("val-b2g").textContent = `${b2g} kontrak`;
+  document.getElementById("val-qr").textContent = `${qr.toLocaleString("id-ID")} kemasan`;
+  document.getElementById("val-prem").textContent = `${fmtRp(prem)}/kg`;
+
+  const revB2b = b2b * 2500000 * 12;
+  const revB2g = b2g * 75000000;
+  const revQr = qr * 2000;
+  const totalArr = revB2b + revB2g + revQr;
+
+  // Linked cooperative count scales with B2B/B2G coverage (min 10 coops, 15 tons/coop/yr)
+  const estCoops = Math.max(10, Math.round(b2b * 2.5));
+  const estOpex = 70000000 + Math.max(0, estCoops - 10) * 5666667;
+  const marginPct = ((totalArr - estOpex) / Math.max(totalArr, 1)) * 100;
+  const coopPremiumTotal = estCoops * 15000 * prem;
+
+  out.innerHTML = `
+    <div class="summary-row">
+      <div class="summary-cell"><div class="summary-label">ARR Platform B2B2G</div><div class="summary-val val-sm">${fmtRp(totalArr)}</div></div>
+      <div class="summary-cell"><div class="summary-label">Margin Operasional</div><div class="summary-val val-sm">${marginPct.toFixed(1).replace(".", ",")}%</div></div>
+      <div class="summary-cell"><div class="summary-label">Premi ${estCoops} Koperasi</div><div class="summary-val val-sm">${fmtRp(coopPremiumTotal)}</div></div>
+    </div>
+    <div class="dcf-log">
+      <div class="dcf-row"><span>1. Langganan B2B Eksportir/Roastery (${b2b} x Rp2,5 jt x 12 bln)</span><strong>${fmtRp(revB2b)}</strong></div>
+      <div class="dcf-row"><span>2. Lisensi B2G PPEJP/PLUT &amp; CSR (${b2g} x Rp75 jt/thn)</span><strong>${fmtRp(revB2g)}</strong></div>
+      <div class="dcf-row"><span>3. Verifikasi Paspor QR Penikmat Kopi (${qr.toLocaleString("id-ID")} x Rp2.000)</span><strong>${fmtRp(revQr)}</strong></div>
+      <div class="dcf-row"><span>Estimasi OPEX Platform (${estCoops} koperasi binaan, petani GRATIS)</span><strong>${fmtRp(estOpex)}</strong></div>
+      <div class="dcf-row"><span>Potensi Tambahan Revenue Koperasi (${(estCoops * 15).toLocaleString("id-ID")} ton x ${fmtRp(prem)}/kg)</span><strong>${fmtRp(coopPremiumTotal)}</strong></div>
+    </div>
+  `;
+}
+
+// Wire new interactive controls
+const originSel = document.getElementById("origin-selector");
+if (originSel) {
+  originSel.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      originSel.querySelectorAll("button").forEach(b => {
+        b.classList.remove("btn-primary");
+        b.classList.add("btn-ghost");
+      });
+      btn.classList.remove("btn-ghost");
+      btn.classList.add("btn-primary");
+      renderPassport(btn.dataset.origin);
+    });
+  });
+  renderPassport("gayo");
+}
+
+function setRevPreset(b2b, b2g, qr, prem, activeId) {
+  document.getElementById("sl-b2b").value = b2b;
+  document.getElementById("sl-b2g").value = b2g;
+  document.getElementById("sl-qr").value = qr;
+  document.getElementById("sl-prem").value = prem;
+  ["rev-y1", "rev-y2", "rev-y3"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle("btn-primary", id === activeId);
+    el.classList.toggle("btn-ghost", id !== activeId);
+  });
+  updateRevenueSim();
+}
+
+const r1Btn = document.getElementById("rev-y1");
+if (r1Btn) {
+  r1Btn.addEventListener("click", () => setRevPreset(5, 1, 30000, 5000, "rev-y1"));
+  document.getElementById("rev-y2").addEventListener("click", () => setRevPreset(18, 3, 60000, 5000, "rev-y2"));
+  document.getElementById("rev-y3").addEventListener("click", () => setRevPreset(40, 6, 150000, 5000, "rev-y3"));
+  ["sl-b2b", "sl-b2g", "sl-qr", "sl-prem"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateRevenueSim);
+  });
+  updateRevenueSim();
+}
+
+renderSupplierSvg();

@@ -94,10 +94,13 @@
         <span class="tab-idx">02</span> Diagnostik &amp; Modul Mikro
       </button>
       <button class="nav-tab" data-tab="benchmark" aria-selected="false">
-        <span class="tab-idx">03</span> Eksperimen &amp; Simulator Ekonomi
+        <span class="tab-idx">03</span> Uji Statistik &amp; Eksperimen
+      </button>
+      <button class="nav-tab" data-tab="market" aria-selected="false">
+        <span class="tab-idx">04</span> Penikmat Kopi &amp; Revenue B2B2G
       </button>
       <button class="nav-tab" data-tab="corpus" aria-selected="false">
-        <span class="tab-idx">04</span> Penjelajah 18 Klausul EUDR
+        <span class="tab-idx">05</span> Penjelajah 18 Klausul EUDR
       </button>
     </div>
   </nav>
@@ -306,11 +309,12 @@
 
           <div class="two-note-grid mt-16">
             <div class="note-box">
-              <div class="note-title">Pemisahan Batas Waktu Respons</div>
+              <div class="note-title">Uji Signifikansi Inferensial Berpasangan (McNemar Exact)</div>
               <p>
-                Median <strong>10,42 ms</strong> hanya mengukur tahap pencarian dan gerbang bukti sejak kueri diterima mesin.
-                Generasi bahasa oleh LLM model terbuka 7B-8B membutuhkan estimasi 1-4 detik, sedangkan pemetaan GPS
-                dan verifikasi alas hak di lapangan membutuhkan hari hingga minggu.
+                Peningkatan <em>Recall@1</em> dari BM25 EN (75,0%) ke PANDU-HIJAU (100,0%) signifikan secara statistik
+                (<code class="mono">p = 0,0039</code>). Penurunan halusinasi-proksi OOS dari 100,0% menjadi 8,3% juga
+                sangat signifikan (<code class="mono">p = 0,00098</code>). Median <strong>10,42 ms</strong> hanya mengukur
+                tahap <em>retrieval</em> dan gerbang bukti.
               </p>
             </div>
             <div class="note-box">
@@ -325,10 +329,55 @@
         </div>
       </div>
 
+      <!-- NEW: Supplier Statistical Inference Card (BPS 2024/2025) -->
+      <div class="pane mb-24">
+        <div class="pane-header">
+          <span class="pane-title">2. Uji Statistik Pemasok Kopi Rakyat Indonesia (Data BPS 2024/2025)</span>
+          <span class="mono-meta">Chi-Square Pareto p &lt; 0,0001 &middot; Gini = 0,618 &middot; Spearman rho = 0,886</span>
+        </div>
+        <div class="pane-body">
+          <div id="svg-supplier-chart" class="chart-wrap"></div>
+          <div class="table-wrap mt-16">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Provinsi Sentra Pemasok (Top-6 BPS)</th>
+                  <th class="num">Luas Areal (Ribu Ha)</th>
+                  <th class="num">Produksi (Ribu Ton)</th>
+                  <th class="num">Pangsa Nasional</th>
+                  <th class="num">Produktivitas (kg/ha)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Sumatera Selatan</td><td class="num">267,43</td><td class="num">216,51</td><td class="num">26,81%</td><td class="num">809,6</td></tr>
+                <tr><td>Lampung</td><td class="num">152,61</td><td class="num">121,78</td><td class="num">15,08%</td><td class="num">798,0</td></tr>
+                <tr><td>Sumatera Utara</td><td class="num">99,06</td><td class="num">90,61</td><td class="num">11,22%</td><td class="num">914,7</td></tr>
+                <tr><td>Aceh</td><td class="num">113,10</td><td class="num">74,14</td><td class="num">9,18%</td><td class="num">655,5</td></tr>
+                <tr><td>Bengkulu</td><td class="num">90,50</td><td class="num">58,63</td><td class="num">7,26%</td><td class="num">647,8</td></tr>
+                <tr><td>Jawa Timur</td><td class="num">94,88</td><td class="num">49,18</td><td class="num">6,09%</td><td class="num">518,3</td></tr>
+                <tr class="row-featured">
+                  <td><strong>Total 6 Sentra Utama (vs 28 Provinsi Lain)</strong></td>
+                  <td class="num"><strong>817,58 (64,38%)</strong></td>
+                  <td class="num"><strong>610,85</strong></td>
+                  <td class="num"><strong>75,64%</strong></td>
+                  <td class="num"><strong>CV = 19,7%</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="disclaimer-line">
+            <strong>Implikasi Statistik:</strong> Uji <em>Chi-Square Goodness-of-Fit</em> (<code class="mono">chi2 = 1.868,86; p &lt; 0,0001; Gini = 0,618</code>)
+            menunjukkan konsentrasi tinggi pasokan kopi pada 6 provinsi utama, sedangkan variasi produktivitas
+            (<code class="mono">518,3 - 914,7 kg/ha; CV = 19,7%</code>) dan korelasi luas-produksi (Spearman <code class="mono">rho = 0,886; p = 0,0188</code>)
+            menjustifikasi fokus 10 koperasi pilot berbasis sentra dan kurikulum mikro adaptif.
+          </p>
+        </div>
+      </div>
+
       <!-- Economics Interactive Simulator -->
       <div class="pane">
         <div class="pane-header">
-          <span class="pane-title">2. Simulator Sensitivitas Ekonomi Pilot (Proyeksi DCF 3 Tahun, r = 8%)</span>
+          <span class="pane-title">3. Simulator Sensitivitas Biaya Pilot (Proyeksi DCF 3 Tahun, r = 8%)</span>
           <span class="mono-meta">Basis: CAPEX Rp68,5 jt &middot; OPEX Rp70,0 jt/thn</span>
         </div>
         <div class="pane-body">
@@ -381,7 +430,90 @@
       </div>
     </section>
 
-    <!-- TAB 4: CORPUS EXPLORER -->
+    <!-- TAB 4: COFFEE ENTHUSIASTS (FARM-TO-CUP QR) & B2B2G REVENUE MODEL -->
+    <section id="tab-market" class="panel" aria-labelledby="market-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="market-heading">Jembatan Penikmat Kopi (Paspor QR) &amp; Model Revenue B2B2G</h2>
+          <p class="section-desc">
+            Menghubungkan kepatuhan hulu petani dengan nilai tambah di sisi penikmat kopi (Rifai et al., 2026; Collart et al., 2025)
+            melalui subsidi silang B2B2G: petani dan koperasi kecil tetap gratis, sementara pendapatan platform bersumber dari
+            eksportir, <em>roastery</em>, verifikasi kemasan QR, dan lisensi kelembagaan.
+          </p>
+        </div>
+      </div>
+
+      <div class="workbench-grid mb-24">
+        <!-- Farm-to-Cup QR Passport Preview for Coffee Drinkers -->
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">A. Paspor Digital Farm-to-Cup untuk Penikmat Kopi</span>
+            <span class="mono-meta">Verifikasi Bebas Deforestasi</span>
+          </div>
+          <div class="pane-body">
+            <div class="group-label">Pilih Lot Kopi Sentra Pemasok (Simulasi Pindai QR Kemasan)</div>
+            <div class="btn-row" style="margin-top:0; margin-bottom:16px;" id="origin-selector">
+              <button type="button" class="btn btn-primary btn-sm" data-origin="gayo">Arabika Gayo (Aceh)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-origin="semendo">Robusta Semendo (Sumsel)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-origin="tanggamus">Robusta Tanggamus (Lampung)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-origin="lintong">Arabika Lintong (Sumut)</button>
+            </div>
+            <div id="passport-preview"></div>
+          </div>
+        </div>
+
+        <!-- B2B2G Revenue & Green Premium Simulator -->
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">B. Simulator Revenue Platform (B2B2G) &amp; Premi Koperasi</span>
+            <span class="mono-meta">Proyeksi Simulasi Awal</span>
+          </div>
+          <div class="pane-body">
+            <div class="btn-row" style="margin-top:0; margin-bottom:14px;">
+              <button type="button" class="btn btn-ghost btn-sm" id="rev-y1">Tahun 1 (Pilot)</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="rev-y2">Tahun 2 (Ekspansi)</button>
+              <button type="button" class="btn btn-primary btn-sm" id="rev-y3">Tahun 3 (Skala Nasional)</button>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-b2b">Mitra Eksportir / Roastery Berbayar (Rp2,5 jt/bln)</label>
+                <output id="val-b2b" class="mono-val">40 mitra</output>
+              </div>
+              <input type="range" id="sl-b2b" min="5" max="80" step="1" value="40" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-b2g">Kontrak Lisensi Instansi / CSR BUMN (Rp75 jt/thn)</label>
+                <output id="val-b2g" class="mono-val">6 kontrak</output>
+              </div>
+              <input type="range" id="sl-b2g" min="1" max="15" step="1" value="6" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-qr">Volume Kemasan QR Penikmat Kopi (Rp2.000/kemasan)</label>
+                <output id="val-qr" class="mono-val">150.000 kemasan</output>
+              </div>
+              <input type="range" id="sl-qr" min="10000" max="400000" step="10000" value="150000" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-prem">Premi Harga Kopi Tertelusur untuk Koperasi (Rp/kg)</label>
+                <output id="val-prem" class="mono-val">Rp5.000/kg</output>
+              </div>
+              <input type="range" id="sl-prem" min="2000" max="10000" step="500" value="5000" />
+            </div>
+
+            <div id="rev-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CORPUS EXPLORER -->
     <section id="tab-corpus" class="panel" aria-labelledby="corpus-heading">
       <div class="section-head head-with-actions">
         <div>
